@@ -87,6 +87,7 @@
   "sources.downloader",
   "sources.metadata",
   "sources.releases",
+  "sources.subtitles",
   "system.change",
   "system.health.change",
   "system.health.read",
@@ -111,6 +112,7 @@
   "library.delete",
   "network.forward",
   "sources.botcheck",
-  "sources.downloader"
+  "sources.downloader",
+  "sources.subtitles"
  ]
 }
