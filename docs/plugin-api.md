@@ -99,7 +99,7 @@ The manifest has three lists. The Plugins page shows all three before install.
 |---|---|
 | `access.hosts` | Up to 100. The only hosts it can reach, once the owner approves: names or `*.` wildcards, through a per-plugin proxy on 443 and 80. No raw IPs, no LAN unless the owner adds the host (up to 100, may give a port), no UDP, no listening. |
 | `access.folders` | Folders the owner picks and approves, read or read-write. A name or `{"name", "mode", "why", "required"}`; each arrives as `HOLYARRS_PLUGIN_FOLDER_<NAME>`, all in `HOLYARRS_PLUGIN_FOLDERS`. |
-| `access.actions` | HolyArrs 1.3.0+: the HolyArrs permissions it needs, from [.github/scopes.json](../.github/scopes.json). Shown to the owner by group, with red warnings for deletes, file changes, forwarding, opening Source pages behind a bot check, acting as a download client and adding subtitles it makes beside the videos. The plugin calls `HOLYARRS_PLUGIN_TARGET` with `Authorization: Bearer $HOLYARRS_PLUGIN_TOKEN`; anything outside its permissions answers 403. |
+| `access.actions` | HolyArrs 1.3.0+: the HolyArrs permissions it needs, from [.github/scopes.json](../.github/scopes.json). Shown to the owner by group, with red warnings for deletes, file changes, forwarding, opening Source pages behind a bot check, acting as a download client and adding subtitles it makes beside the videos. Each permission that carries one shows its own, so `sources.subtitles` with `files.subtitles.change` shows two. The plugin calls `HOLYARRS_PLUGIN_TARGET` with `Authorization: Bearer $HOLYARRS_PLUGIN_TOKEN`; anything outside its permissions answers 403. |
 
 Hosts and folders can't contain `..` or `\`. Folder names have no `/` or `:`. An update that asks for more access waits for the owner.
 
