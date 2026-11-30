@@ -27,7 +27,7 @@ on:
         type: boolean
         default: true
       app_ref:
-        description: HolyArrs release tag for the signing tool and publish script, for example 1.2.1
+        description: HolyArrs release tag (for example 1.2.1) or a full commit on HolyArrs main, for the signing tool and publish script
         default: ""
       replace_unreleased:
         description: Language packs only. Re-sign every pack of this app version (for example 1.3.0), allowed only while HolyArrs hasn't released it
@@ -70,15 +70,23 @@ jobs:
           IN_VERSION: ${{ inputs.version }}
           IN_REF: ${{ inputs.app_ref }}
           IN_LIVE: ${{ inputs.live_url }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           [[ "$IN_ID" =~ ^[a-z0-9][a-z0-9-]{0,63}$ ]] || { echo "bad plugin id"; exit 1; }
           [[ "$IN_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]] || { echo "bad version"; exit 1; }
-          [[ "$IN_REF" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "app_ref must be a release tag like 1.2.1"; exit 1; }
           [ -z "$IN_LIVE" ] || [[ "$IN_LIVE" =~ ^https://[A-Za-z0-9.-]+/$ ]] || { echo "bad live url"; exit 1; }
-          # Pin the tag to its commit so a moved tag can't swap the code mid-run.
-          SHA=$(git ls-remote https://github.com/HolyArrs/HolyArrs "refs/tags/$IN_REF^{}" | cut -f1)
-          [ -n "$SHA" ] || SHA=$(git ls-remote https://github.com/HolyArrs/HolyArrs "refs/tags/$IN_REF" | cut -f1)
-          [[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "tag $IN_REF not found"; exit 1; }
+          if [[ "$IN_REF" =~ ^[0-9a-f]{40}$ ]]; then
+            # A full commit is used only when it is on HolyArrs main.
+            ST=$(gh api "repos/HolyArrs/HolyArrs/compare/$IN_REF...main" --jq .status 2>/dev/null || true)
+            [[ "$ST" = ahead || "$ST" = identical ]] || { echo "commit $IN_REF is not on HolyArrs main"; exit 1; }
+            SHA=$IN_REF
+          else
+            [[ "$IN_REF" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "app_ref must be a release tag like 1.2.1 or a full commit on main"; exit 1; }
+            # Pin the tag to its commit so a moved tag can't swap the code mid-run.
+            SHA=$(git ls-remote https://github.com/HolyArrs/HolyArrs "refs/tags/$IN_REF^{}" | cut -f1)
+            [ -n "$SHA" ] || SHA=$(git ls-remote https://github.com/HolyArrs/HolyArrs "refs/tags/$IN_REF" | cut -f1)
+            [[ "$SHA" =~ ^[0-9a-f]{40}$ ]] || { echo "tag $IN_REF not found"; exit 1; }
+          fi
           echo "app_sha=$SHA" >> "$GITHUB_OUTPUT"
           # The entry file names the source; check.py already passed on main.
           ENTRY="list/catalog/active/$IN_ID.json"
