@@ -8,7 +8,7 @@
     "mbartsch"
   ],
   "path": "plugins/slskd",
-  "tag": "slskd-v0.1.0",
-  "commit": "b4596695c4ebf049e8d31699536c0a82ca543c89",
-  "icon_url": "https://raw.githubusercontent.com/mbartsch/HolyArrs/b4596695c4ebf049e8d31699536c0a82ca543c89/plugins/slskd/icon.svg"
+  "tag": "slskd-v0.1.1",
+  "commit": "35e4b5303706c9d7f1b1024526aa397f5a0eda75",
+  "icon_url": "https://raw.githubusercontent.com/mbartsch/HolyArrs/35e4b5303706c9d7f1b1024526aa397f5a0eda75/plugins/slskd/icon.svg"
 }
