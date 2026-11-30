@@ -2,13 +2,13 @@
   "id": "slskd",
   "name": "Soulseek (slskd)",
   "description": "Search for music albums on Soulseek and download them through your slskd server.",
-  "repo": "https://github.com/mbartsch/HolyArrs",
+  "repo": "https://github.com/mbartsch/HolyArrs-Plugins",
   "min_app_version": "1.3.11",
   "authors": [
     "mbartsch"
   ],
   "path": "plugins/slskd",
   "tag": "slskd-v0.1.1",
-  "commit": "35e4b5303706c9d7f1b1024526aa397f5a0eda75",
-  "icon_url": "https://raw.githubusercontent.com/mbartsch/HolyArrs/35e4b5303706c9d7f1b1024526aa397f5a0eda75/plugins/slskd/icon.svg"
+  "commit": "a338d996e09883f76671b5ecf4b4f9d04933e864",
+  "icon_url": "https://raw.githubusercontent.com/mbartsch/HolyArrs-Plugins/a338d996e09883f76671b5ecf4b4f9d04933e864/plugins/slskd/icon.svg"
 }
