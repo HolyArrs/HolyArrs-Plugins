@@ -24,7 +24,7 @@
 <text x="42" y="94" class="d" fill="#B8BCC1">A Discord bot for your server: account</text>
 <text x="42" y="115" class="d" fill="#B8BCC1">linking, self-updating library tiles, requests</text>
 <text x="42" y="136" class="d" fill="#B8BCC1">from Discord and a message when a request is…</text>
-<text x="42" y="153" class="d" fill="#EDEDEA">by NotCavnfox · 19 downloads</text>
+<text x="42" y="153" class="d" fill="#EDEDEA">by NotCavnfox · 25 downloads</text>
 </g>
 <g class="r" style="animation-delay:80ms">
 <rect x="28" y="189" width="388" height="145" fill="#E5483C"/>
@@ -38,7 +38,7 @@
 <text x="42" y="255" class="d" fill="#B8BCC1">Gets Sources past a site's bot check</text>
 <text x="42" y="276" class="d" fill="#B8BCC1">(Cloudflare, DDoS-Guard) with the FlareSolverr</text>
 <text x="42" y="297" class="d" fill="#B8BCC1">you run.</text>
-<text x="42" y="314" class="d" fill="#EDEDEA">by wozniakpawel · 166 downloads</text>
+<text x="42" y="314" class="d" fill="#EDEDEA">by wozniakpawel · 195 downloads</text>
 </g>
 <g class="r" style="animation-delay:160ms">
 <rect x="28" y="350" width="388" height="145" fill="#E5483C"/>
@@ -52,7 +52,7 @@
 <text x="42" y="416" class="d" fill="#B8BCC1">Turns down releases HolyArrs refuses for a</text>
 <text x="42" y="437" class="d" fill="#B8BCC1">missing audio language, so they are</text>
 <text x="42" y="458" class="d" fill="#B8BCC1">blocklisted for that movie or episode and sea…</text>
-<text x="42" y="475" class="d" fill="#EDEDEA">by roychassi · 65 downloads</text>
+<text x="42" y="475" class="d" fill="#EDEDEA">by roychassi · 84 downloads</text>
 </g>
 <g class="r" style="animation-delay:240ms">
 <rect x="28" y="511" width="388" height="145" fill="#E5483C"/>
@@ -66,7 +66,7 @@
 <text x="42" y="577" class="d" fill="#B8BCC1">Reach HolyArrs from anywhere through your own</text>
 <text x="42" y="598" class="d" fill="#B8BCC1">Tailscale network, without opening ports.</text>
 <text x="42" y="619" class="d" fill="#B8BCC1">Sign-in is still required for every visit.</text>
-<text x="42" y="636" class="d" fill="#EDEDEA">by CoderLuii · 118 downloads</text>
+<text x="42" y="636" class="d" fill="#EDEDEA">by CoderLuii · 129 downloads</text>
 </g>
 <g class="r" style="animation-delay:320ms">
 <rect x="28" y="672" width="388" height="145" fill="#E5483C"/>
@@ -80,7 +80,7 @@
 <text x="42" y="738" class="d" fill="#B8BCC1">Writes subtitles from the video's audio and</text>
 <text x="42" y="759" class="d" fill="#B8BCC1">lines up saved subtitles with the speech,</text>
 <text x="42" y="780" class="d" fill="#B8BCC1">using your own Whisper server.</text>
-<text x="42" y="797" class="d" fill="#EDEDEA">by mandopatriot</text>
+<text x="42" y="797" class="d" fill="#EDEDEA">by mandopatriot · 23 downloads</text>
 </g>
 <g class="r" style="animation-delay:400ms">
 <rect x="28" y="833" width="388" height="145" fill="#E5483C"/>
@@ -93,6 +93,6 @@
 <g fill="#FFFFFF"><use href="#p86" transform="translate(308.8 862.0) scale(0.13)"/><use href="#p49" transform="translate(318.9 862.0) scale(0.13)"/><use href="#p46" transform="translate(324.6 862.0) scale(0.13)"/><use href="#p48" transform="translate(328.2 862.0) scale(0.13)"/><use href="#p46" transform="translate(337.2 862.0) scale(0.13)"/><use href="#p48" transform="translate(340.8 862.0) scale(0.13)"/></g>
 <text x="42" y="899" class="d" fill="#B8BCC1">HolyArrs in 43 more languages. Pick yours</text>
 <text x="42" y="920" class="d" fill="#B8BCC1">during setup or in My account.</text>
-<text x="42" y="958" class="d" fill="#EDEDEA">by CoderLuii · 892 downloads</text>
+<text x="42" y="958" class="d" fill="#EDEDEA">by CoderLuii · 1.1k downloads</text>
 </g>
 </svg>
