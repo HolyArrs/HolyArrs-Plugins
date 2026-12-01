@@ -4,8 +4,8 @@
   "description": "Writes subtitles from the video's audio and lines up saved subtitles with the speech, using your own Whisper server.",
   "authors": ["mandopatriot"],
   "repo": "https://github.com/mandopatriot/whisper-subtitles",
-  "tag": "0.1.0",
-  "commit": "7e5155abf31516c49b7bc1248539578d8f354300",
-  "icon_url": "https://raw.githubusercontent.com/mandopatriot/whisper-subtitles/7e5155abf31516c49b7bc1248539578d8f354300/icon.svg",
+  "tag": "1.0.1",
+  "commit": "dc0ef9951dbed94cdc90d67eaeeb52db6080b9bd",
+  "icon_url": "https://raw.githubusercontent.com/mandopatriot/whisper-subtitles/dc0ef9951dbed94cdc90d67eaeeb52db6080b9bd/icon.svg",
   "min_app_version": "1.3.11"
 }
