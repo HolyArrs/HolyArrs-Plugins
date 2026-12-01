@@ -9,309 +9,309 @@
   "path": "plugins/language-packs",
   "version": "1.0.0",
   "min_app_version": "1.3.0",
-  "app": "1.3.6",
-  "fit": "9cc4048cbf04",
+  "app": "1.3.15",
+  "fit": "65b4abca9995",
   "languages": [
     {
       "code": "ar",
       "file": "plugins/language-packs/ar.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "fb32e2e8995993f690649ad00c30c8f205d799ee69ee5bf94a6a2fa5b827a5ea"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "3a09a2f26e41c40341d5c14e2cab544e9d67848d4e86b9bfc602c291ea03fab4"
     },
     {
       "code": "bg",
       "file": "plugins/language-packs/bg.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "4455e3d15e91ae8ba1646da31a7c3d6f45850abde3fc839bf259dc890042e961"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "e22e35b6a56dd4a7a93c4168d8ac2cd9e8804b0df4bae8fb67bf13b3c52f64d7"
     },
     {
       "code": "bn",
       "file": "plugins/language-packs/bn.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "a14d2dfb7f2b7db78515a642835524494e54a767413b038e21e5c6d7b920c13a"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "f35c6b09fc21307cd1e7f3a9bdfd8d9ced649e497872a682aa75eb2b48bcfe39"
     },
     {
       "code": "ca",
       "file": "plugins/language-packs/ca.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "3c152bcb27bcee340fc97bd57d8e45fbaf78bc352fdcbe95e13019dc40110cad"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "ad37933f5f1a62bf8210e1b2eb7edb9011d72a4812fcbdb48162bec7ea9375fb"
     },
     {
       "code": "cs",
       "file": "plugins/language-packs/cs.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "cbf7c035942762c6fc4d340902fa4805ae0abc85bc861a71e8cb1018bfabb159"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "2323ef8500f732258447d085653bf85f485ab0fcd7d96a5f67080c4e23c81191"
     },
     {
       "code": "da",
       "file": "plugins/language-packs/da.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "f908877bfd6b60141d12d158c8d0a2f19af4854483875fdbfc9d03080601cf26"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "da3cafa84425833223d2a90ff9bed1d0253ec5f2bb8c3bed643989b1ea4e7f77"
     },
     {
       "code": "de",
       "file": "plugins/language-packs/de.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "7fa6718acca53101450ef5013b9f2b7c315954f50740910aaacee9e835cff009"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "4434b66413bef02a45fb22f2dec35c87b330949b488b21b3a657a41cc8415ec9"
     },
     {
       "code": "el",
       "file": "plugins/language-packs/el.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "1b28b3259de59f89c22a4f24190ad54011c58f2fe203954ace9f1c4fb17135c9"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "3103984ce4c56f302721374503276df0c195b8c23db553d6b33d48328d193489"
     },
     {
       "code": "es",
       "file": "plugins/language-packs/es.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "39bba1fa2f0c33879cce38425c685b1b7b065e21ba7c30b372f0c03da93d11ba"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "0184b8bfbb04101a8fa597211bf42ead80af513f264fd653236d8b37bd29aba9"
     },
     {
       "code": "et",
       "file": "plugins/language-packs/et.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "38ab7ad4160c82e63880da97937f7de22b268b23a952ec22c695f5d4ce21a5c8"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "cb12525f6a2857819371318abad0eb50e953dcfd9ac741a0890d187bfd8b01f6"
     },
     {
       "code": "fa",
       "file": "plugins/language-packs/fa.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "1504d09eb6853e51b038385ac397a9daa2f6a6bb2805b0f0f4b23c0e5339697d"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "d2bc1198618a8b0f76c0fa5a0c35c391fd221c4ce2e708d19d0f90ed8313e09e"
     },
     {
       "code": "fi",
       "file": "plugins/language-packs/fi.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "41cdcd4c0e29f8cc841e3de478baa4def82bfa0b232f88b03ecfc4b6d476a7e5"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "3c72654e1eb6c8b63c2d32bc5e059af69629b44279997d12e2c7bd50c1892fe9"
     },
     {
       "code": "fil",
       "file": "plugins/language-packs/fil.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "064050e721e5281869fbb6a0bf20ed6b213156bd740ee0bf8a44f4c73050cfd1"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "14a4c44bbe015faca0b43f249815f26d7710474c651661e24c776ded709c59e8"
     },
     {
       "code": "fr",
       "file": "plugins/language-packs/fr.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "fac4903fc9429022fc6fa6212b55096c51b6a0c6d30d9ec1e321dea73633f1ea"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "53d200c956e0dd1ffcc48d473ad529a5c1924d42de01adab2a95d59ec92286f2"
     },
     {
       "code": "he",
       "file": "plugins/language-packs/he.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "f88913b3a6aa27debdf65eb804c067f8bcdb251dddf3a1dc4d4dc06176faf438"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "230f9c471913234edf24cc5237757218fdebf6b8ea13657470d2b2a7fb902d0b"
     },
     {
       "code": "hi",
       "file": "plugins/language-packs/hi.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "c4f20b6dbd47e294494001934c6385f52b7ec5fda70a8bd79976ed78cfec7c69"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "df03e194059d7fb164c5e44bafbfbcd36ffb0ae16264c8857e848b8613a6bcec"
     },
     {
       "code": "hr",
       "file": "plugins/language-packs/hr.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "36af2dc5add2afee394be51edebd6bf66c8e2d1d46493e7a4cd7ee70a0891d6f"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "ccdb7d4bbc5e23d4bde12e6d6b0ca02d3119a36098e66efcdc98a8636a59e19b"
     },
     {
       "code": "hu",
       "file": "plugins/language-packs/hu.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "79f69f2860ab0b8e3d27c77d31006a5a72f73f25269032e9e16e7a8ddd346b35"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "6218f38cac07b2a587c7a73df51be5901b6e61386ab3ab79e751f9e77d5f620a"
     },
     {
       "code": "id",
       "file": "plugins/language-packs/id.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "bf1aa73e2b5ed7562946ca72e6be9d936a2cbef9de0a35c9b9eaef57325cc2b8"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "d070481326d2819eba6b0447cc8533a0dbfb113292552c6499ee8320c0ab10b1"
     },
     {
       "code": "is",
       "file": "plugins/language-packs/is.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "0ff23c2e1f4399a3766bbce94373a8c9c920f70cee294e22b33cfabfe15a5516"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "bb94db38af300de4578d80cfed2db1a94750d70361f6be92b0c8ef4a39b730ec"
     },
     {
       "code": "it",
       "file": "plugins/language-packs/it.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "6a98221c9059c732a6191a195f899a3947c61dfb5959813c5f824befc4447241"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "f98acdc8e58995899b67d0309428def1a57cc15b316539486d41b162c849fec4"
     },
     {
       "code": "ja",
       "file": "plugins/language-packs/ja.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "fa85e361901df149ebfe99b4d546fcf27c2d74b857263f0afb0bdb9757f4d90d"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "228af98d3be9b27815271056599fed151e378c9636d95f853ebe8ebc72f02bad"
     },
     {
       "code": "ko",
       "file": "plugins/language-packs/ko.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "91896c486328548aaecee62d5271ee63edf100e202b7e71a523763002ac5fb70"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "5e1fbffc37e790adac9e4d6f119faaaab05d0c85aacc3db256dce27c3e10a6df"
     },
     {
       "code": "lt",
       "file": "plugins/language-packs/lt.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "6f34dba9e16f22bc4ad2f097406c6a6fb51887c8f1cfd949ca465a786cedf729"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "5712dbece3c7ec4814ef170adc4f2166658d2959ef9a80753049b1da6c113533"
     },
     {
       "code": "lv",
       "file": "plugins/language-packs/lv.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "5de6cd006dfa1c35a569e477276c1580c629af9cc09822ad943517f40c85412d"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "3a9e87c48b882c7cfae8e36982dd2a65de154efe26640145a3302fd42d1b608a"
     },
     {
       "code": "ms",
       "file": "plugins/language-packs/ms.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "97bd68079554d48e5c253008bc1c74da4b61d4aa2b489b85cee16c21844e36b5"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "ac8e46f9bdcfae0d473e819c91ed874ca21a11c809fcba48d75eca3e55c37c21"
     },
     {
       "code": "nb",
       "file": "plugins/language-packs/nb.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "edcb35bb673ebd950ab05ae288189c2845b913557f3a2952cf7987b7fed34881"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "722ce15444e9cd0ecaec7af5cb437ab94bd8c6acc1f02c524ea076a7156f5a3d"
     },
     {
       "code": "nl",
       "file": "plugins/language-packs/nl.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "6e9fb86476312a1591704e1dae994a9fd7158c747c771be4e8030b581a5bbd7e"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "5f74c535f98d1a6c0e10c32b147b1a9d8e06068086894bf9bc1d9d651e28a5a6"
     },
     {
       "code": "pl",
       "file": "plugins/language-packs/pl.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "a834847606578e2e860af0d2ce750bd1770b4e0a206f374f0c31ce0e67c15da5"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "9cff598674e5e61684cb9138f0b733cd1dbc65aead1196b74705c7e43f65d050"
     },
     {
       "code": "pt-br",
       "file": "plugins/language-packs/pt-br.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "fe92123b6c8532bb95082265bed28efce0cf1d84e88c7760e58450e7297adebc"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "e63dc5a3dc0e7a7babc2c6fe211b2dfe440a73f1a62f22431c4d8dde655ccbb1"
     },
     {
       "code": "pt-pt",
       "file": "plugins/language-packs/pt-pt.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "9eada6572bb303853e1b6f98f84325874623b1158b7229cff4d368d154b361d3"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "3476b4b35168426ba1974ad0b61ee88164a87edfa5ea8b44f01ae6363e950f07"
     },
     {
       "code": "ro",
       "file": "plugins/language-packs/ro.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "c2f580f083deb0ef69f69cacaa4b13c5202c9be87fe33c513a7e2cc21ae1f8d8"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "b248f479762548c8ac065a7b7fa661f997c3a9d23e048044bad09987e73b0fae"
     },
     {
       "code": "ru",
       "file": "plugins/language-packs/ru.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "455c83a977046a019a485877e65b72d59412ad84d7b8838bc7538981068f32d7"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "767c79faa2de2172910da2168d59d8880fa5fe1696cb6a17cd17f2905c84fcb5"
     },
     {
       "code": "sk",
       "file": "plugins/language-packs/sk.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "3b6285177e88b3a651c7fbf977899b785f01c19b029a080fb6df2511fd3b8c1e"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "68fb5f34c3a38b8ebab7609c477a11b660c8489ed6c1295cae5e5d408e5edd03"
     },
     {
       "code": "sr",
       "file": "plugins/language-packs/sr.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "00373fb8414076d584aff0366b0e381017bd75e70baa29df5853dd6e61061f58"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "246681871411d9edd2bfb4daa5dacbc3e506a38dcb5943cdcc62031754fb09cf"
     },
     {
       "code": "sv",
       "file": "plugins/language-packs/sv.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "afd9e5893390774186ed9293075cbd5aece5fa01d5de13b6120a8b764ad58a24"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "6e9337676a658bd7cbbdc5e3856a25df47fd6eeb7b608e03177b083c586f5696"
     },
     {
       "code": "ta",
       "file": "plugins/language-packs/ta.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "858b8467cf737eb0ec957b3c3e1e41e4ee07333e921715c9cec25de825186e55"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "544b9a758f01e9324fdfa86dbef60c3cce901eb39929540e8d9fdda8fa96604c"
     },
     {
       "code": "th",
       "file": "plugins/language-packs/th.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "b15264eb59823c7fd11690f71fa8663f97af793fba19dad91963e3156226bc56"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "ec6eb12c335cce59ccdb46564e9dcdf2cbede7e4ff576fe3abeae0a5c881dc86"
     },
     {
       "code": "tr",
       "file": "plugins/language-packs/tr.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "9a8a123b0646dfc7eb9b4ed399f29cf135c22ff65e5d7985e4ba4e2665a0ff44"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "5e48cb1fdbcf827792ee49a2f980699713760584695ece3bd95a1de3dd2b2e5d"
     },
     {
       "code": "uk",
       "file": "plugins/language-packs/uk.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "5af7000622a4274f3c51784060fc41d85822400d10fa13cdd12de0af99ee863c"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "76ab3f10f3b1c57bdb13d8938975e495e4c5188b12972c019293e2ce0d52f9ca"
     },
     {
       "code": "vi",
       "file": "plugins/language-packs/vi.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "afe5e3436e788d964a44ec5864c2a3a0e755e37535a292236bf7c6e67b297025"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "d29d7b5ab6aca01357a5a093470a334d850b7d37fcd7beeb5ab749e47ef09ac4"
     },
     {
       "code": "zh-cn",
       "file": "plugins/language-packs/zh-cn.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "155883460adf82ba3d1ead5ed8593aa7e90a0b5ecd7e1c291831736cca8c67f7"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "027bde357bea71c777be9e6e8f6529cb97de904d4a0ed23bacc43b063272af9d"
     },
     {
       "code": "zh-tw",
       "file": "plugins/language-packs/zh-tw.json",
-      "lines": 12454,
-      "translated": 12454,
-      "sha256": "20fc48137eab7f25693597032bf62a8787ff364a448ebe6bbb0df32da253c1e4"
+      "lines": 12549,
+      "translated": 12549,
+      "sha256": "69434de5ec8da8d1daf7c95222b0e42ac60932cf67a39fde5fb8ff49d27f4508"
     }
   ]
 }
