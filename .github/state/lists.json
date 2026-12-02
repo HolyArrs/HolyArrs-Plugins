@@ -4,14 +4,15 @@
     "sha256": "8fc19f7a4ba6d52993d9ef379227e7d3ba412c60d0a8aae65e9a825aec1b0204"
   },
   "languages.json": {
-    "counter": 19,
+    "counter": 20,
     "released": [
       "1.3.0",
       "1.3.15",
       "1.3.16",
+      "1.3.17",
       "1.3.6"
     ],
-    "sha256": "d66cf6d2d86abf91ab5a5044ef5f2de46c5fa1a39e3799465dd35407346346bd"
+    "sha256": "9dff9a5e4f9cf8f15d22e5226fe70664ba2322bb19931c103d2081c03020e61f"
   },
   "plugins-linux-arm-v7.json": {
     "counter": 11,
