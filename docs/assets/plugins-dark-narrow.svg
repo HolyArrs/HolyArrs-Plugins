@@ -38,7 +38,7 @@
 <text x="42" y="255" class="d" fill="#B8BCC1">Gets Sources past a site's bot check</text>
 <text x="42" y="276" class="d" fill="#B8BCC1">(Cloudflare, DDoS-Guard) with the FlareSolverr</text>
 <text x="42" y="297" class="d" fill="#B8BCC1">you run.</text>
-<text x="42" y="314" class="d" fill="#EDEDEA">by wozniakpawel · 240 downloads</text>
+<text x="42" y="314" class="d" fill="#EDEDEA">by wozniakpawel · 243 downloads</text>
 </g>
 <g class="r" style="animation-delay:160ms">
 <rect x="28" y="350" width="388" height="145" fill="#E5483C"/>
@@ -66,7 +66,7 @@
 <text x="42" y="577" class="d" fill="#B8BCC1">Reach HolyArrs from anywhere through your own</text>
 <text x="42" y="598" class="d" fill="#B8BCC1">Tailscale network, without opening ports.</text>
 <text x="42" y="619" class="d" fill="#B8BCC1">Sign-in is still required for every visit.</text>
-<text x="42" y="636" class="d" fill="#EDEDEA">by CoderLuii · 145 downloads</text>
+<text x="42" y="636" class="d" fill="#EDEDEA">by CoderLuii · 147 downloads</text>
 </g>
 <g class="r" style="animation-delay:320ms">
 <rect x="28" y="672" width="388" height="145" fill="#E5483C"/>
@@ -93,6 +93,6 @@
 <g fill="#FFFFFF"><use href="#p86" transform="translate(308.8 862.0) scale(0.13)"/><use href="#p49" transform="translate(318.9 862.0) scale(0.13)"/><use href="#p46" transform="translate(324.6 862.0) scale(0.13)"/><use href="#p48" transform="translate(328.2 862.0) scale(0.13)"/><use href="#p46" transform="translate(337.2 862.0) scale(0.13)"/><use href="#p48" transform="translate(340.8 862.0) scale(0.13)"/></g>
 <text x="42" y="899" class="d" fill="#B8BCC1">HolyArrs in 43 more languages. Pick yours</text>
 <text x="42" y="920" class="d" fill="#B8BCC1">during setup or in My account.</text>
-<text x="42" y="958" class="d" fill="#EDEDEA">by CoderLuii · 1.7k downloads</text>
+<text x="42" y="958" class="d" fill="#EDEDEA">by CoderLuii · 1.8k downloads</text>
 </g>
 </svg>
