@@ -393,7 +393,7 @@ For the `sources.*`, `assistant.tools`, `pages.*`, `alerts.*`, `requests.users.r
 
 | Route | Permission | Body | Does |
 |---|---|---|---|
-| `PUT /api/v1/plugin-hooks/home-widget` | `pages.home-widget` | a card `{"title", "rows": [{"value", "text", "sub", "link"}]}` | shows a widget on Home, drawn by HolyArrs. A row with a `value` is drawn as a big figure like the Home tiles, with `text` beside it as the caption and `sub` under it. `value` is plain text on one line, 12 characters at most, so send `233` or `4.2 TB`, not a sentence. A row without `value` is drawn as before (HolyArrs 1.3.19+) |
+| `PUT /api/v1/plugin-hooks/home-widget` | `pages.home-widget` | a card `{"title", "rows": [{"value", "text", "sub", "link"}]}` | shows a widget on Home, drawn by HolyArrs. A row with a `value` is drawn as a big figure like the Home tiles, with `text` beside it as the caption and `sub` under it. `value` is plain text on one line, 1 to 12 characters, not only spaces, so send `233` or `4.2 TB`, not a sentence. A row without `value` is drawn as before (HolyArrs 1.3.19+) |
 | `POST /api/v1/plugin-hooks/artwork` | `library.artwork.set` | `{"title_id": 12, "kind": "poster", "image": "<base64 JPEG or PNG>"}` | saves artwork for a title |
 | `POST /api/v1/plugin-hooks/notify` | `alerts.webhooks.send` | `{"subject", "text"}` | sends through the alerts the owner set up |
 | `POST /api/v1/plugin-hooks/stream` | `media.stream` | `{"file_id": 123}`, a file in a folder granted to the plugin | returns a short-lived link that only plays in a signed-in browser on the same network path (no proxy), never from elsewhere |
