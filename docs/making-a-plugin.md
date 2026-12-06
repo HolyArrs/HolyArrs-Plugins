@@ -245,7 +245,7 @@ We start publishing after the merge. Our publish workflow checks out your repo a
 
 ## Updates
 
-- **New version.** Push a new tag, then open a pull request that changes `tag` and `commit` in your entry file. Update `whats_new` in `holyarrs-plugin.json` too.
+- **New version.** Push a new tag, then open a pull request that changes `tag` and `commit` in your entry file. Update `whats_new` in `holyarrs-plugin.json` too (up to 300 characters). Our check reads that file from your repo at the pinned commit, so a mistake there fails the pull request; fix it, move the tag and update `commit`.
 - **Published versions never change.** A fix always gets a new tag.
 - **People update from the Plugins page.** Installing again takes the newest listed version.
 - **Needs a newer HolyArrs?** Raise `min_app_version`. Older HolyArrs then won't offer that version.
