@@ -85,6 +85,7 @@
   "requests.users.read",
   "sources.botcheck",
   "sources.downloader",
+  "sources.import-check",
   "sources.metadata",
   "sources.releases",
   "sources.subtitles",
@@ -113,6 +114,7 @@
   "network.forward",
   "sources.botcheck",
   "sources.downloader",
+  "sources.import-check",
   "sources.subtitles"
  ]
 }
