@@ -41,6 +41,35 @@ jobs:
         run: |
           python .github/scripts/images_test.py
 
+  plugin-source:
+    # Checks the plugin's own repo at the pinned commit, so a bad
+    # holyarrs-plugin.json (for example a too-long whats_new) fails here.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --disable-pip-version-check "jsonschema==4.23.0"
+      - name: Check each changed entry against its plugin repo
+        env:
+          BASE: origin/${{ github.base_ref }}
+        run: |
+          for f in $(git diff --name-only --diff-filter=AM "$BASE"...HEAD -- 'catalog/active/*.json'); do
+            repo=$(jq -r .repo "$f"); commit=$(jq -r .commit "$f")
+            case "$repo" in https://github.com/*/*) ;; *) echo "::error file=$f::repo must be an https://github.com/owner/name link"; exit 1;; esac
+            dir=$(mktemp -d)
+            git init -q "$dir"
+            git -C "$dir" fetch -q --depth 1 "$repo" "$commit"
+            git -C "$dir" checkout -q FETCH_HEAD
+            python .github/scripts/check.py "$f" --src "$dir"
+          done
+
   plugins-list:
     runs-on: ubuntu-latest
     timeout-minutes: 5
