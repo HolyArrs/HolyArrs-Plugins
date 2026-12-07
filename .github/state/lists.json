@@ -26,8 +26,9 @@
     "sha256": "cf01270e8e22335454de2a2c0ee8c0a25f6e5c9ff6729b8d376905b689136506"
   },
   "plugins-linux-arm-v7.json": {
-    "counter": 18,
+    "counter": 19,
     "ids": [
+      "archive",
       "discord",
       "fidelity",
       "flaresolverr",
@@ -37,11 +38,12 @@
       "tailscale",
       "whisper-subtitles"
     ],
-    "sha256": "bd956df83e9ee9f94e7bf0c570188498518d14fbe61223148d6dc80e058d6baf"
+    "sha256": "77ef47f7fb4a21436dbbde8abea5dde3223658a723fd8b748e9f26dfe47808e6"
   },
   "plugins-linux-arm64.json": {
-    "counter": 18,
+    "counter": 19,
     "ids": [
+      "archive",
       "discord",
       "fidelity",
       "flaresolverr",
@@ -51,11 +53,12 @@
       "tailscale",
       "whisper-subtitles"
     ],
-    "sha256": "2cef2cd0c261bf35464fc81c0200084a79ba6c27f54a58b96220f13a6b1442f5"
+    "sha256": "44e480e45ec353a8c48714318f24ae157537a26a11e4f85f8b2b604aa099bb3f"
   },
   "plugins.json": {
-    "counter": 18,
+    "counter": 19,
     "ids": [
+      "archive",
       "discord",
       "fidelity",
       "flaresolverr",
@@ -65,6 +68,6 @@
       "tailscale",
       "whisper-subtitles"
     ],
-    "sha256": "d10c4a751afc31a43b368525cf9518df2073b9ae2091622d610b91c0d383d9c6"
+    "sha256": "c9fe39d765f0ed01c92f78aed2b1ac8d8d2f7be05c5879421185ac8f69ba5a31"
   }
 }
