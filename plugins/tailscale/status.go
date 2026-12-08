@@ -31,6 +31,9 @@ type Status struct {
 	Updated     time.Time `json:"last_updated"`
 	LoginExpiry time.Time `json:"login_expiry,omitzero"`
 	Connection  string    `json:"connection,omitempty"` // direct, relayed or empty
+	Funnel      string    `json:"funnel,omitempty"`     // off, on, not_allowed, https_off, failed
+	FunnelError string    `json:"funnel_error,omitempty"`
+	HTTPS       bool      `json:"https,omitempty"` // the tailnet has HTTPS certificates on
 }
 
 // facts are the parts of Tailscale's own state that pick a State.

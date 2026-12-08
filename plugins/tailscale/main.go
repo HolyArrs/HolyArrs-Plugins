@@ -150,7 +150,7 @@ func run(ctx context.Context, srv *tsnet.Server, data string, target *url.URL, m
 	// ListenTLS waits until the device is signed in, so status (and the
 	// sign-in link) must be watched before it.
 	go watchStatus(ctx, lc, data)
-	ln, err := listen(srv)
+	ln, err := listen(srv, funnelWanted(data))
 	if err != nil {
 		srv.Close()
 		return err
@@ -174,6 +174,9 @@ func run(ctx context.Context, srv *tsnet.Server, data string, target *url.URL, m
 	hs := &http.Server{
 		Handler:           newProxy(target, mark, who, func() string { n, _ := tsName.Load().(string); return n }),
 		ReadHeaderTimeout: 20 * time.Second,
+		ConnContext:       connContext,
+		// Small JSON only through Funnel; caps any visit's headers.
+		MaxHeaderBytes: 64 << 10,
 	}
 	served := make(chan error, 1)
 	go func() { served <- hs.Serve(ln) }()
@@ -208,7 +211,8 @@ func watchStatus(ctx context.Context, lc *local.Client, data string) {
 		st, err := lc.Status(c)
 		cancel()
 		if err == nil {
-			s := Status{Version: st.Version, Updated: now()}
+			fi := loadFunnel()
+			s := Status{Version: st.Version, Updated: now(), Funnel: fi.state, FunnelError: fi.err, HTTPS: len(st.CertDomains) > 0}
 			f := facts{backend: st.BackendState, authURL: st.AuthURL, hadNodeKey: had}
 			if st.Self != nil {
 				s.DeviceName = st.Self.HostName
@@ -281,7 +285,21 @@ func envOr(k, def string) string {
 // listen serves HTTPS on :443 when the tailnet has HTTPS certificates turned on.
 // New tailnets have them off, and ListenTLS then fails; fall back to plain HTTP
 // on :80, which is still end-to-end encrypted by Tailscale itself.
-func listen(srv *tsnet.Server) (net.Listener, error) {
+// With funnel, the same :443 listener also takes internet visits (Tailscale
+// Funnel); when Tailscale refuses Funnel the tailnet-only listener is used and
+// the reason goes to status.json.
+func listen(srv tsListener, funnel bool) (net.Listener, error) {
+	setFunnel(FunnelOff, nil)
+	if funnel {
+		ln, err := srv.ListenFunnel("tcp", ":443")
+		if err == nil {
+			setFunnel(FunnelOn, nil)
+			log.Print("Funnel is on: AI apps can reach the AI connection from the internet; nothing else is public")
+			return ln, nil
+		}
+		setFunnel(funnelState(err), err)
+		log.Printf("Funnel was refused, so HolyArrs stays on the tailnet only: %v", redact(err.Error()))
+	}
 	ln, err := srv.ListenTLS("tcp", ":443")
 	if err == nil {
 		return ln, nil
@@ -291,6 +309,13 @@ func listen(srv *tsnet.Server) (net.Listener, error) {
 	}
 	log.Printf("HTTPS is off for this tailnet, so HolyArrs is served over plain HTTP on the tailnet (Tailscale still encrypts it): %v", err)
 	return srv.Listen("tcp", ":80")
+}
+
+// tsListener is the part of tsnet.Server listen uses (a fake in tests).
+type tsListener interface {
+	ListenFunnel(network, addr string, opts ...tsnet.FunnelOption) (net.Listener, error)
+	ListenTLS(network, addr string) (net.Listener, error)
+	Listen(network, addr string) (net.Listener, error)
 }
 
 // httpsOffText is part of the error tsnet's ListenTLS returns when the

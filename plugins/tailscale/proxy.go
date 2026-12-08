@@ -62,7 +62,7 @@ type whoFunc func(r *http.Request) (user, device string)
 // the mark set. The visitor's Host is kept; name gives this device's ts.net
 // name and may be nil.
 func newProxy(target *url.URL, mark string, who whoFunc, name func() string) http.Handler {
-	return &httputil.ReverseProxy{
+	return funnelGate(&httputil.ReverseProxy{
 		Rewrite: func(pr *httputil.ProxyRequest) {
 			// pr.Out is already free of hop-by-hop headers; X-Forwarded-For
 			// is only added by SetXForwarded, which is never called.
@@ -70,6 +70,24 @@ func newProxy(target *url.URL, mark string, who whoFunc, name func() string) htt
 			pr.SetURL(target)
 			pr.Out.Host = pr.In.Host
 			pr.Out.Header.Set(MarkHeader, mark)
+			if viaTLS(pr.In) {
+				pr.Out.Header.Set(ProtoHeader, "https")
+			}
+			if src, ok := funnelSrc(pr.In); ok {
+				// From the internet: RemoteAddr is Tailscale's relay, so the
+				// visitor's own address goes on, and WhoIs (which would
+				// describe the relay) is skipped.
+				pr.Out.Header.Set(FunnelHeader, "1")
+				if a := src.Addr(); a.IsValid() && !a.IsUnspecified() {
+					pr.Out.Header.Set(AddrHeader, a.Unmap().String())
+				}
+				if name != nil {
+					if n := name(); n != "" {
+						pr.Out.Header.Set(NameHeader, n)
+					}
+				}
+				return
+			}
 			if h, _, err := net.SplitHostPort(pr.In.RemoteAddr); err == nil && net.ParseIP(h) != nil {
 				pr.Out.Header.Set(AddrHeader, h)
 			}
@@ -85,5 +103,5 @@ func newProxy(target *url.URL, mark string, who whoFunc, name func() string) htt
 				}
 			}
 		},
-	}
+	})
 }
