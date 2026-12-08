@@ -23,7 +23,7 @@
 <g fill="#FFFFFF"><use href="#p86" transform="translate(394.9 57.0) scale(0.13)"/><use href="#p48" transform="translate(405.0 57.0) scale(0.13)"/><use href="#p46" transform="translate(414.0 57.0) scale(0.13)"/><use href="#p49" transform="translate(417.6 57.0) scale(0.13)"/><use href="#p46" transform="translate(423.4 57.0) scale(0.13)"/><use href="#p49" transform="translate(427.0 57.0) scale(0.13)"/></g>
 <text x="42" y="94" class="d" fill="#4A4E55">Search and download music albums from Internet</text>
 <text x="42" y="115" class="d" fill="#4A4E55">Archive.</text>
-<text x="42" y="153" class="d" fill="#0B0D10">by mbartsch · 1 downloads</text>
+<text x="42" y="153" class="d" fill="#0B0D10">by mbartsch · 19 downloads</text>
 </g>
 <g class="r" style="animation-delay:80ms">
 <rect x="28" y="189" width="388" height="145" fill="#C9271D"/>
@@ -37,7 +37,7 @@
 <text x="42" y="255" class="d" fill="#4A4E55">A Discord bot for your server: account</text>
 <text x="42" y="276" class="d" fill="#4A4E55">linking, self-updating library tiles, requests</text>
 <text x="42" y="297" class="d" fill="#4A4E55">from Discord and a message when a request is…</text>
-<text x="42" y="314" class="d" fill="#0B0D10">by NotCavnfox · 46 downloads</text>
+<text x="42" y="314" class="d" fill="#0B0D10">by NotCavnfox · 49 downloads</text>
 </g>
 <g class="r" style="animation-delay:160ms">
 <rect x="28" y="350" width="388" height="145" fill="#C9271D"/>
@@ -50,7 +50,7 @@
 <g fill="#FFFFFF"><use href="#p86" transform="translate(202.1 379.0) scale(0.13)"/><use href="#p49" transform="translate(212.2 379.0) scale(0.13)"/><use href="#p46" transform="translate(217.9 379.0) scale(0.13)"/><use href="#p49" transform="translate(221.5 379.0) scale(0.13)"/><use href="#p46" transform="translate(227.3 379.0) scale(0.13)"/><use href="#p48" transform="translate(230.9 379.0) scale(0.13)"/></g>
 <text x="42" y="416" class="d" fill="#4A4E55">Scores every movie file out of 100 and lists</text>
 <text x="42" y="437" class="d" fill="#4A4E55">the best ones to upgrade.</text>
-<text x="42" y="475" class="d" fill="#0B0D10">by atocqueville · 102 downloads</text>
+<text x="42" y="475" class="d" fill="#0B0D10">by atocqueville · 128 downloads</text>
 </g>
 <g class="r" style="animation-delay:240ms">
 <rect x="28" y="511" width="388" height="145" fill="#C9271D"/>
@@ -64,7 +64,7 @@
 <text x="42" y="577" class="d" fill="#4A4E55">Gets Sources past a site's bot check</text>
 <text x="42" y="598" class="d" fill="#4A4E55">(Cloudflare, DDoS-Guard) with the FlareSolverr</text>
 <text x="42" y="619" class="d" fill="#4A4E55">you run.</text>
-<text x="42" y="636" class="d" fill="#0B0D10">by wozniakpawel · 388 downloads</text>
+<text x="42" y="636" class="d" fill="#0B0D10">by wozniakpawel · 416 downloads</text>
 </g>
 <g class="r" style="animation-delay:320ms">
 <rect x="28" y="672" width="388" height="145" fill="#C9271D"/>
@@ -77,7 +77,7 @@
 <g fill="#FFFFFF"><use href="#p86" transform="translate(369.9 701.0) scale(0.13)"/><use href="#p48" transform="translate(380.0 701.0) scale(0.13)"/><use href="#p46" transform="translate(389.1 701.0) scale(0.13)"/><use href="#p52" transform="translate(392.7 701.0) scale(0.13)"/><use href="#p46" transform="translate(401.7 701.0) scale(0.13)"/><use href="#p55" transform="translate(405.3 701.0) scale(0.13)"/></g>
 <text x="42" y="738" class="d" fill="#4A4E55">Sends HolyArrs events, sensor counts, and</text>
 <text x="42" y="759" class="d" fill="#4A4E55">upcoming releases to Home Assistant.</text>
-<text x="42" y="797" class="d" fill="#0B0D10">by philliml74</text>
+<text x="42" y="797" class="d" fill="#0B0D10">by philliml74 · 13 downloads</text>
 </g>
 <g class="r" style="animation-delay:400ms">
 <rect x="28" y="833" width="388" height="145" fill="#C9271D"/>
@@ -91,7 +91,7 @@
 <text x="42" y="899" class="d" fill="#4A4E55">Jemplex: Jellyfin, Emby and Plex in one now</text>
 <text x="42" y="920" class="d" fill="#4A4E55">playing page, Tautulli style. Who's watching</text>
 <text x="42" y="941" class="d" fill="#4A4E55">what, plus history and stats.</text>
-<text x="42" y="958" class="d" fill="#0B0D10">by jwiese997 · 74 downloads</text>
+<text x="42" y="958" class="d" fill="#0B0D10">by jwiese997 · 85 downloads</text>
 </g>
 <g class="r" style="animation-delay:480ms">
 <rect x="28" y="994" width="388" height="145" fill="#C9271D"/>
@@ -105,7 +105,7 @@
 <text x="42" y="1060" class="d" fill="#4A4E55">Turns down releases HolyArrs refuses for a</text>
 <text x="42" y="1081" class="d" fill="#4A4E55">missing audio language, so they are</text>
 <text x="42" y="1102" class="d" fill="#4A4E55">blocklisted for that movie or episode and sea…</text>
-<text x="42" y="1119" class="d" fill="#0B0D10">by roychassi · 142 downloads</text>
+<text x="42" y="1119" class="d" fill="#0B0D10">by roychassi · 155 downloads</text>
 </g>
 <g class="r" style="animation-delay:560ms">
 <rect x="28" y="1155" width="388" height="145" fill="#C9271D"/>
@@ -118,7 +118,7 @@
 <g fill="#FFFFFF"><use href="#p86" transform="translate(314.8 1184.0) scale(0.13)"/><use href="#p48" transform="translate(324.9 1184.0) scale(0.13)"/><use href="#p46" transform="translate(333.9 1184.0) scale(0.13)"/><use href="#p50" transform="translate(337.5 1184.0) scale(0.13)"/><use href="#p46" transform="translate(346.5 1184.0) scale(0.13)"/><use href="#p52" transform="translate(350.1 1184.0) scale(0.13)"/></g>
 <text x="42" y="1221" class="d" fill="#4A4E55">Search for music albums on Soulseek and</text>
 <text x="42" y="1242" class="d" fill="#4A4E55">download them through your slskd server.</text>
-<text x="42" y="1280" class="d" fill="#0B0D10">by mbartsch · 77 downloads</text>
+<text x="42" y="1280" class="d" fill="#0B0D10">by mbartsch · 95 downloads</text>
 </g>
 <g class="r" style="animation-delay:640ms">
 <rect x="28" y="1316" width="388" height="145" fill="#C9271D"/>
@@ -132,7 +132,7 @@
 <text x="42" y="1382" class="d" fill="#4A4E55">Reach HolyArrs from anywhere through your own</text>
 <text x="42" y="1403" class="d" fill="#4A4E55">Tailscale network, without opening ports.</text>
 <text x="42" y="1424" class="d" fill="#4A4E55">Sign-in is still required for every visit.</text>
-<text x="42" y="1441" class="d" fill="#0B0D10">by CoderLuii · 185 downloads</text>
+<text x="42" y="1441" class="d" fill="#0B0D10">by CoderLuii · 192 downloads</text>
 </g>
 <g class="r" style="animation-delay:720ms">
 <rect x="28" y="1477" width="388" height="145" fill="#C9271D"/>
@@ -146,7 +146,7 @@
 <text x="42" y="1543" class="d" fill="#4A4E55">Writes subtitles from the video's audio and</text>
 <text x="42" y="1564" class="d" fill="#4A4E55">lines up saved subtitles with the speech,</text>
 <text x="42" y="1585" class="d" fill="#4A4E55">using your own Whisper server.</text>
-<text x="42" y="1602" class="d" fill="#0B0D10">by mandopatriot · 89 downloads</text>
+<text x="42" y="1602" class="d" fill="#0B0D10">by mandopatriot · 101 downloads</text>
 </g>
 <g class="r" style="animation-delay:800ms">
 <rect x="28" y="1638" width="388" height="145" fill="#C9271D"/>
@@ -159,6 +159,6 @@
 <g fill="#FFFFFF"><use href="#p86" transform="translate(308.8 1667.0) scale(0.13)"/><use href="#p49" transform="translate(318.9 1667.0) scale(0.13)"/><use href="#p46" transform="translate(324.6 1667.0) scale(0.13)"/><use href="#p48" transform="translate(328.2 1667.0) scale(0.13)"/><use href="#p46" transform="translate(337.2 1667.0) scale(0.13)"/><use href="#p48" transform="translate(340.8 1667.0) scale(0.13)"/></g>
 <text x="42" y="1704" class="d" fill="#4A4E55">HolyArrs in 43 more languages. Pick yours</text>
 <text x="42" y="1725" class="d" fill="#4A4E55">during setup or in My account.</text>
-<text x="42" y="1763" class="d" fill="#0B0D10">by CoderLuii · 3.4k downloads</text>
+<text x="42" y="1763" class="d" fill="#0B0D10">by CoderLuii · 3.6k downloads</text>
 </g>
 </svg>
