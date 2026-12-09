@@ -1,0 +1,11 @@
+{
+  "id": "navidrome",
+  "name": "Navidrome Now Playing",
+  "description": "Who is listening on Navidrome right now, plus the listening history and the last 30 days in numbers, on one page.",
+  "authors": ["sysdumped"],
+  "repo": "https://github.com/sysdumped/holyarrs-navidrome",
+  "tag": "1.0.0",
+  "commit": "0b12353d5abf94077efc92b0070979d9d4150c17",
+  "icon_url": "https://raw.githubusercontent.com/sysdumped/holyarrs-navidrome/1.0.0/icon.svg",
+  "min_app_version": "1.3.28"
+}
