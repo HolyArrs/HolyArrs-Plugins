@@ -61,6 +61,9 @@ jobs:
           BASE: origin/${{ github.base_ref }}
         run: |
           for f in $(git diff --name-only --diff-filter=AM "$BASE"...HEAD -- 'catalog/active/*.json'); do
+            # Only the translations changed: the plugin's source is the same, nothing to fetch.
+            strip='del(.descriptions, .descriptions_for)'
+            if old=$(git show "$BASE:$f" 2>/dev/null) && [ "$(jq -S "$strip" <<<"$old")" = "$(jq -S "$strip" "$f")" ]; then continue; fi
             repo=$(jq -r .repo "$f"); commit=$(jq -r .commit "$f")
             case "$repo" in https://github.com/*/*) ;; *) echo "::error file=$f::repo must be an https://github.com/owner/name link"; exit 1;; esac
             dir=$(mktemp -d)
