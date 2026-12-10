@@ -1,0 +1,17 @@
+{
+  "id": "holyarrs-alass",
+  "name": "alass Subtitle Sync",
+  "description": "Align subtitles HolyArrs saves to the video with an alass sidecar you run.",
+  "descriptions_for": "Align subtitles HolyArrs saves to the video with an alass sidecar you run.",
+  "authors": [
+    "TommasoAmici"
+  ],
+  "repo": "https://github.com/TommasoAmici/holyarrs-alass",
+  "tag": "v0.1.0",
+  "commit": "47fd57448f7c329a55753e564dc27949c8cab5c7",
+  "icon_url": "https://raw.githubusercontent.com/TommasoAmici/holyarrs-alass/main/plugin/icon.svg",
+  "min_app_version": "1.3.0",
+  "descriptions": {
+    "it": "Allinea i sottotitoli salvati da HolyArrs con il video usando un sidecar alass che gestisci tu."
+  }
+}
