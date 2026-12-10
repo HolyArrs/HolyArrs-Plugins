@@ -97,10 +97,12 @@ def check_marks(root, srcs):
         raise Fail(f"{len(wrong)} lines have other slots or tags than English:\n  " + "\n  ".join(wrong[:50]))
 
 
-def make_index(srcs):
+def make_index(srcs, descriptions=None):
     # Shaped like a plugin's entry (id, name, description, authors, version, path), plus the app build the packs fit.
+    # descriptions (the description in other languages) is kept from the current file.
     return {"id": "language-packs", "name": "Language Packs",
             "description": "Shows HolyArrs in your language. Install the languages you want; English is always there.",
+            **({"descriptions": descriptions[0], "descriptions_for": descriptions[1]} if descriptions else {}),
             "authors": ["CoderLuii"], "repo": "https://github.com/HolyArrs/HolyArrs-Plugins", "path": SOURCE_DIR,
             "version": "1.0.0", "min_app_version": "1.3.0",
             "app": srcs[0][1]["app"], "fit": srcs[0][1]["fit"], "languages": [
@@ -109,7 +111,16 @@ def make_index(srcs):
 
 
 def dump(obj):
-    return json.dumps(obj, indent=2) + "\n"
+    return json.dumps(obj, indent=2, ensure_ascii=False) + "\n"
+
+
+def kept_descriptions(root):
+    p = index_path(root)
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding="utf-8") as f:
+        d = json.load(f)
+    return (d["descriptions"], d.get("descriptions_for")) if d.get("descriptions") else None
 
 
 def index_path(root):
@@ -117,15 +128,16 @@ def index_path(root):
 
 
 def cmd_index(a):
+    text = dump(make_index(read_sources(a.root), kept_descriptions(a.root)))
     with open(index_path(a.root), "w", encoding="utf-8", newline="\n") as f:
-        f.write(dump(make_index(read_sources(a.root))))
+        f.write(text)
     print("wrote catalog/active/language-packs.json")
 
 
 def cmd_check(a):
     srcs = read_sources(a.root)
     check_marks(a.root, srcs)
-    want = dump(make_index(srcs))
+    want = dump(make_index(srcs, kept_descriptions(a.root)))
     p = index_path(a.root)
     have = open(p, encoding="utf-8").read() if os.path.exists(p) else ""
     if want != have:

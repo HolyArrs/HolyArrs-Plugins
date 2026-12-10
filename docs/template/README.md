@@ -10,3 +10,7 @@
 - **Authors never edit it.** Only we change the schema.
 
 The schema covers the entry file only. Your `holyarrs-plugin.json` has its own rules, which `check.py --src` tests. Both files are explained in [how plugins work](../how-plugins-work.md#the-three-files).
+
+## Languages
+
+Translating your plugin is not required, but it is encouraged. Write it in English; when we list a plugin, we translate its catalog description into every HolyArrs language. If you'd like, you can also translate your plugin's own text; anything left untranslated shows in English.

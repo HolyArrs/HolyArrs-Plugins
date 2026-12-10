@@ -18,3 +18,7 @@ go build -trimpath .
 ```
 
 To make your own, start with [making a plugin](../docs/making-a-plugin.md).
+
+## Languages
+
+Translating your plugin is not required, but it is encouraged. Write it in English; when we list a plugin, we translate its catalog description into every HolyArrs language. If you'd like, you can also translate your plugin's own text; anything left untranslated shows in English.

@@ -9,3 +9,7 @@ python .github/scripts/check.py catalog/active/<id>.json --src /path/to/your/plu
 ```
 
 Your plugin folder needs `go.mod` and a `holyarrs-plugin.json` with at least `id`, `name`, `author`, `licence`, `support_email`, `min_app_version` and `access`. To list it, fork this repo, add `catalog/active/<id>.json` and open one pull request. A new version is a new pull request that changes `tag` and `commit`.
+
+## Languages
+
+Translating your plugin is not required, but it is encouraged. Write it in English; when we list a plugin, we translate its catalog description into every HolyArrs language. If you'd like, you can also translate your plugin's own text; anything left untranslated shows in English.

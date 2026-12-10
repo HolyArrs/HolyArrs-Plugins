@@ -13,6 +13,8 @@ HolyArrs is a self-hosted media app. A plugin is one small Go program that HolyA
 - If something fails, say which steps are done and which are left.
 - Do not change the person's own tools or settings (editor, git config, shell profile, AI agent config).
 
+- Translating the plugin is not required, but it is encouraged. Never tell the author it is a must. English is enough; we translate the catalog description into every HolyArrs language. Offer to translate the plugin's own text only if they want it.
+
 ## 1. Ask before you write code
 
 Skip anything the idea already answers:

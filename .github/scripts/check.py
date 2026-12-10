@@ -87,6 +87,9 @@ def check_entry(f, bad, seen):
     tv = tag_version(e)
     if isinstance(e.get("tag"), str) and not VER_RE.fullmatch(tv):
         bad.append(f"{rel}: tag must be a version like 1.0.0 (v1.0.0 and <id>-v1.0.0 also work)")
+    if e.get("descriptions") and e.get("descriptions_for") != e.get("description"):
+        bad.append(f"{rel}: description changed, so the translations in descriptions are out of date: "
+                   "translate the new description again and set descriptions_for to it (or remove both)")
     m = e.get("min_app_version")
     if isinstance(m, str) and VER_RE.fullmatch(m) and ver(m) < (1, 2, 1):
         bad.append(f"{rel}: min_app_version must be 1.2.1 or newer")

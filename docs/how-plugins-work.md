@@ -37,6 +37,10 @@ Never put `sha256`, `platforms`, `size` or `icon` in `holyarrs-plugin.json`. The
 
 A published version never changes. A fix gets a new tag and a new pull request.
 
+## Languages
+
+Translating your plugin is not required, but it is encouraged. Write it in English; when we list a plugin, we translate its catalog description into every HolyArrs language. If you'd like, you can also translate your plugin's own text; anything left untranslated shows in English.
+
 ## What happens in HolyArrs
 
 Install, start, settings, crashes, updates and blocks are covered step by step in the [plugin reference](plugin-api.md#what-happens-when). In short: HolyArrs checks the signature and fingerprint before it installs, checks the file again before every start, restarts the plugin when you save its settings, and leaves it off if it stops on its own.
