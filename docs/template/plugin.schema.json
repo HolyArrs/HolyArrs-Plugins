@@ -34,6 +34,99 @@
       "minLength": 10,
       "maxLength": 160
     },
+    "descriptions": {
+      "description": "Optional, never required. The description in other languages, by app language code (for example de, pt-br, zh-tw), each 10 to 160 characters. Any language left out shows the English description.",
+      "type": "object",
+      "propertyNames": {
+        "enum": [
+          "af",
+          "am",
+          "ar",
+          "az",
+          "bg",
+          "bn",
+          "bs",
+          "ca",
+          "cs",
+          "cy",
+          "da",
+          "de",
+          "el",
+          "es-419",
+          "es",
+          "et",
+          "eu",
+          "fa",
+          "fi",
+          "fil",
+          "fr-ca",
+          "fr",
+          "gl",
+          "gu",
+          "he",
+          "hi",
+          "hr",
+          "hu",
+          "hy",
+          "id",
+          "is",
+          "it",
+          "ja",
+          "ka",
+          "kk",
+          "km",
+          "kn",
+          "ko",
+          "lt",
+          "lv",
+          "mk",
+          "ml",
+          "mn",
+          "mr",
+          "ms",
+          "my",
+          "nb",
+          "ne",
+          "nl",
+          "pa",
+          "pl",
+          "ps",
+          "pt-br",
+          "pt-pt",
+          "ro",
+          "ru",
+          "si",
+          "sk",
+          "sl",
+          "sq",
+          "sr",
+          "sv",
+          "sw",
+          "ta",
+          "te",
+          "th",
+          "tr",
+          "uk",
+          "ur",
+          "uz",
+          "vi",
+          "zh-cn",
+          "zh-tw",
+          "zu"
+        ]
+      },
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 10,
+        "maxLength": 160
+      }
+    },
+    "descriptions_for": {
+      "description": "The English description the translations in descriptions were made from. When description changes, the translations must be redone (or removed) and this updated, or the check fails; until then the English is shown.",
+      "type": "string",
+      "minLength": 10,
+      "maxLength": 160
+    },
     "authors": {
       "description": "GitHub user names of the people who made it.",
       "type": "array",
@@ -77,5 +170,13 @@
       "type": "string",
       "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
     }
+  },
+  "dependentRequired": {
+    "descriptions": [
+      "descriptions_for"
+    ],
+    "descriptions_for": [
+      "descriptions"
+    ]
   }
 }

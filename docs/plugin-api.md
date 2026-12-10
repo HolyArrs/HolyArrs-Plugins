@@ -87,6 +87,8 @@ A saved value can be up to 2000 characters. Secrets are stored encrypted, but th
 ]
 ```
 
+Translating your settings labels and other text is not required, but it is encouraged. Anything left untranslated shows in English.
+
 ## The data folder
 
 Each plugin has one folder it may read and write: `plugins/<id>/data` inside the HolyArrs config folder. It survives restarts and updates. It goes when the plugin is removed.

@@ -201,10 +201,11 @@ Your code stays in your own repo; `catalog/` only lists it, the same way it list
 |---|---|
 | `id` | Same as in `holyarrs-plugin.json` |
 | `name` | Shown on the Plugins page, 2 to 40 characters |
-| `description` | One line, 10 to 160 characters |
+| `description` | One line, 10 to 160 characters, in English |
+| `descriptions` | Optional. The same line in other languages, by app language code: `{"de": "...", "pt-br": "..."}`. Not required: we add them for you when we list the plugin (you're welcome to write your own). Set `descriptions_for` to the English line they translate. Each 10 to 160 characters; any language left out shows the English line |
 | `authors` | Your GitHub user names, at least one |
 | `repo` | `https://github.com/<owner>/<repo>`, public |
-| `path` | Optional. The plugin folder, if it isn't the repo root. The only optional field here |
+| `path` | Optional. The plugin folder, if it isn't the repo root |
 | `tag` | The release tag, up to 16 characters |
 | `commit` | The full 40-character commit of that tag |
 | `icon_url` | A direct https link to your logo, pinned to the commit |
@@ -279,3 +280,7 @@ To pull your own plugin, open an issue or a pull request that moves its file to 
 | `README.md plugin table is out of date` | Run `python .github/scripts/readme_list.py` and commit the change |
 
 Still stuck? Ask on the [HolyArrs Community](https://community.holyarrs.com/c/help/6), [Discord](https://discord.com/invite/mthsvesKpC) or [open an issue](https://github.com/HolyArrs/HolyArrs-Plugins/issues).
+
+## Languages
+
+Translating your plugin is not required, but it is encouraged. Write it in English; when we list a plugin, we translate its catalog description into every HolyArrs language. If you'd like, you can also translate your plugin's own text; anything left untranslated shows in English.
