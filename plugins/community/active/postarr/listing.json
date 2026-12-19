@@ -1,0 +1,11 @@
+{
+  "id": "postarr",
+  "name": "Postarr",
+  "description": "Better posters and backgrounds for your movies and shows, with quality and rating badges, kept up to date in HolyArrs, Plex, Emby and Jellyfin.",
+  "authors": ["ArChAnG3LsFuRy"],
+  "repo": "https://github.com/ArChAnG3LsFuRy/postarr-holyarrs",
+  "tag": "1.0.0",
+  "commit": "92df38fb2548be941e01f58638a23a0eb61e7a6e",
+  "icon_url": "https://raw.githubusercontent.com/ArChAnG3LsFuRy/postarr-holyarrs/92df38fb2548be941e01f58638a23a0eb61e7a6e/icon.svg",
+  "min_app_version": "1.3.32"
+}
