@@ -13,7 +13,7 @@ HolyArrs is a self-hosted media app. A plugin is one small Go program that HolyA
 - If something fails, say which steps are done and which are left.
 - Do not change the person's own tools or settings (editor, git config, shell profile, AI agent config).
 
-- Translating the plugin is not required, but it is encouraged. Never tell the author it is a must. English is enough; we translate the catalog description into every HolyArrs language. Offer to translate the plugin's own text only if they want it.
+- Translating the plugin is not required, but it is encouraged. Never tell the author it is a must. English is enough; we translate the listing description into every HolyArrs language. Offer to translate the plugin's own text only if they want it.
 
 ## 1. Ask before you write code
 
@@ -97,7 +97,7 @@ Limits (characters unless it says entries). These are the stricter publish limit
 
 | Field | Rule |
 |---|---|
-| `id` | `^[a-z0-9][a-z0-9-]{0,63}$`, same as the entry file name |
+| `id` | `^[a-z0-9][a-z0-9-]{0,63}$`, same as the entry file's folder name |
 | version (the tag) | tag up to 16 characters from `A-Z a-z 0-9 . _ -`; the tag minus a leading `v` must be a version like `1.0.0` (a suffix like `-beta.1` is allowed); a published version is never reused |
 | `version` in `holyarrs-plugin.json` | required, the tag's version (`1.0.0` for tag `1.0.0` or `v1.0.0`); developer mode refuses the file without it; publishing uses the tag |
 | `name` | required, up to 40 |
@@ -130,7 +130,7 @@ No text field may contain `<` or `>`.
 
 ## 4. The entry file
 
-The pull request adds one file to this repo, `catalog/active/<id>.json`. Start from [docs/template/plugin.json](https://github.com/HolyArrs/HolyArrs-Plugins/blob/main/docs/template/plugin.json) and replace every template value; the check fails on `id`, `repo` or `commit` left as in the template.
+The pull request adds one file to this repo, `plugins/community/active/<id>/listing.json`. Start from [docs/template/plugin.json](https://github.com/HolyArrs/HolyArrs-Plugins/blob/main/docs/template/plugin.json) and replace every template value; the check fails on `id`, `repo` or `commit` left as in the template.
 
 ```json
 {
@@ -175,7 +175,7 @@ From a clone of this repo, with the entry file in place:
 
 ```sh
 pip install "jsonschema==4.23.0"
-python .github/scripts/check.py catalog/active/<id>.json --src /path/to/the/plugin/folder
+python .github/scripts/check.py plugins/community/active/<id>/listing.json --src /path/to/the/plugin/folder
 ```
 
 It applies the same strict limits as the publish workflow. The pull request check only tests the entry file, so `--src` must be run locally. Fix every line it prints and run it again until it says the files look right. Common messages:
@@ -192,7 +192,7 @@ It applies the same strict limits as the publish workflow. The pull request chec
 | `access.actions needs min_app_version 1.3.0` | Set `"min_app_version": "1.3.0"` |
 | `unsafe host` / `unsafe folder` | Use a plain host name or a relative folder |
 | `... is still the template value` | Replace the template value in the entry file |
-| `file name must be <id>.json` | Rename the entry file to match `id` |
+| `the folder name must be <id>` | Rename the plugin's folder to match `id` |
 
 ## 7. Forbidden
 
@@ -207,7 +207,7 @@ It applies the same strict limits as the publish workflow. The pull request chec
 
 1. Ask before pushing. Then push the code and a release tag, for example `1.0.0`.
 2. Get the exact commit: `git rev-parse "1.0.0^{commit}"`, and put it in the entry file.
-3. Show the person the entry file. **Only after they say yes**, fork https://github.com/HolyArrs/HolyArrs-Plugins and open **one** pull request there that adds only `catalog/active/<id>.json`.
+3. Show the person the entry file. **Only after they say yes**, fork https://github.com/HolyArrs/HolyArrs-Plugins and open **one** pull request there that adds only `plugins/community/active/<id>/listing.json`.
 4. Explain what happens next: our check tests the entry file, and we read the code at that exact commit. We start publishing after the merge: the publish workflow checks out the repo at that commit (the tag must still point there), builds all three CPU types, keeps a source archive, signs the list and puts it on api.holyarrs.com/addons/plugins. The author uploads nothing.
 5. A new version is a new pull request that changes `tag` and `commit`.
 

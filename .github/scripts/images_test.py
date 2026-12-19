@@ -60,8 +60,8 @@ else:
     assert refused(images.logo, "svg-two", outside, out)
 
 root = pathlib.Path(tempfile.mkdtemp())
-(root / "catalog" / "active").mkdir(parents=True)
-(root / "catalog" / "active" / "a.json").write_text('{"authors": ["CoderLuii", "x/y"]}')
-(root / "catalog" / "active" / "b.json").write_text('{"authors": ["CoderLuii", "Other-One"]}')
+for maker, pid, body in (("official", "a", '{"authors": ["CoderLuii", "x/y"]}'), ("community", "b", '{"authors": ["CoderLuii", "Other-One"]}')):
+    (root / "plugins" / maker / "active" / pid).mkdir(parents=True)
+    (root / "plugins" / maker / "active" / pid / "listing.json").write_text(body)
 assert images.authors(root) == ["CoderLuii", "Other-One"]
 print("images ok")

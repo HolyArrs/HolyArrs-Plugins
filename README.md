@@ -114,9 +114,9 @@ The signing key lives only in a separate job that never runs plugin code. How th
 <a id="make"></a>
 ## 🛠️ Contributing
 
-A plugin is one small Go program in your own public GitHub repo. To list it, fork this repo, add `catalog/active/<id>.json` and open one pull request.
+A plugin is one small Go program in your own public GitHub repo. To list it, fork this repo, add `plugins/community/active/<id>/listing.json` and open one pull request.
 
-The `plugins/` folder holds only the plugins we make ourselves. Community plugins stay in their authors' own repos and are listed in `catalog/` the same way ours are. Every plugin, ours included, goes through the same review and signing.
+Every plugin has a folder in `plugins/`: `plugins/official/` holds the plugins we make ourselves, with their code; `plugins/community/` lists everyone else's, whose code stays in their authors' own repos. Every plugin, ours included, goes through the same review and signing.
 
 With a coding assistant? Paste this prompt into it:
 
@@ -126,7 +126,7 @@ Read https://raw.githubusercontent.com/HolyArrs/HolyArrs-Plugins/main/docs/for-a
 
 <p align="center"><a href="docs/making-plugins.md"><img src="https://img.shields.io/badge/step%20by%20step-making%20plugins-3b82f6?style=for-the-badge" alt="Making plugins, step by step"></a>&nbsp;<a href="docs/how-plugins-work.md"><img src="https://img.shields.io/badge/reference-how%20plugins%20work-555?style=for-the-badge" alt="How plugins work"></a></p>
 
-**Languages.** Translating your plugin is not required, but it is encouraged. Write it in English; when we list a plugin, we translate its catalog description into every HolyArrs language. If you'd like, you can also translate your plugin's own text; anything left untranslated shows in English.
+**Languages.** Translating your plugin is not required, but it is encouraged. Write it in English; when we list a plugin, we translate its listing description into every HolyArrs language. If you'd like, you can also translate your plugin's own text; anything left untranslated shows in English.
 
 > [!TIP]
 > **Questions about plugins?** Ask us here.
@@ -150,10 +150,10 @@ Read https://raw.githubusercontent.com/HolyArrs/HolyArrs-Plugins/main/docs/for-a
 <summary><b>What's in here</b></summary>
 
 ```
-catalog/active/     one <id>.json per plugin you can install, ours and the community's,
-                    plus language-packs.json (Language Packs)
-catalog/inactive/   plugins that take no new installs
-plugins/            the code of the plugins we make ourselves
+plugins/official/   our own plugins: active/<id>/ and inactive/<id>/, each with listing.json
+                    and the code (plus active/language-packs/ for Language Packs)
+plugins/community/  everyone else's: active/<id>/listing.json and inactive/<id>/listing.json
+                    (inactive plugins take no new installs)
 docs/               the guides, the starter file and its rules
 .github/            the workflows that check and publish plugins
 ```

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/HolyArrs/HolyArrs-Plugins/blob/main/docs/template/plugin.schema.json",
   "title": "HolyArrs plugin entry",
-  "description": "One file per plugin in catalog/active/ or catalog/inactive/. The file name is the id plus .json.",
+  "description": "One listing.json per plugin in plugins/<official|community>/<active|inactive>/<id>/. The folder name is the id.",
   "type": "object",
   "additionalProperties": false,
   "required": [

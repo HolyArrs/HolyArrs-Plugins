@@ -1,8 +1,8 @@
 """Checks plugin files.
 
     python .github/scripts/check.py
-        every file in catalog/active and catalog/inactive (what the pull request check runs)
-    python .github/scripts/check.py catalog/active/<id>.json [--src FOLDER]
+        every plugins/<official|community>/<active|inactive>/<id>/listing.json (what the pull request check runs)
+    python .github/scripts/check.py plugins/community/active/<id>/listing.json [--src FOLDER]
         one entry file; with --src also the plugin folder (holyarrs-plugin.json, go.mod, logo)
         against the same strict limits our publish step uses
 
@@ -75,8 +75,9 @@ def check_entry(f, bad, seen):
     if not isinstance(e, dict):
         return None
     pid = e.get("id")
-    if isinstance(pid, str) and f.stem != pid:
-        bad.append(f"{rel}: file name must be {pid}.json")
+    name = f.parent.name if f.name == "listing.json" else f.stem
+    if isinstance(pid, str) and name != pid:
+        bad.append(f"{rel}: the folder name must be {pid}" if f.name == "listing.json" else f"{rel}: file name must be {pid}.json")
     if pid in seen:
         bad.append(f"{rel}: id is also used by {seen[pid]}")
     seen.setdefault(pid, rel)
@@ -292,7 +293,7 @@ def check_source(src, entry, bad):
 
 def main():
     ap = argparse.ArgumentParser(description="Checks HolyArrs plugin files.")
-    ap.add_argument("entry", nargs="?", help="one entry file, for example catalog/active/<id>.json")
+    ap.add_argument("entry", nargs="?", help="one listing file, for example plugins/community/active/<id>/listing.json")
     ap.add_argument("--src", help="the plugin folder (holds holyarrs-plugin.json)")
     a = ap.parse_args()
     bad, seen = [], {}
@@ -306,14 +307,26 @@ def main():
     else:
         if a.src:
             sys.exit("--src needs an entry file")
-        for state in ("active", "inactive"):
-            for f in sorted((root / "catalog" / state).iterdir()):
-                if f.name in ("README.md", ".gitkeep", "language-packs.json"):  # the Language Packs tile, not a plugin
-                    continue
-                if f.suffix != ".json" or not f.is_file():
-                    bad.append(f"{f.relative_to(root).as_posix()}: only <id>.json plugin files go here")
-                    continue
-                check_entry(f, bad, seen)
+        for maker in ("official", "community"):
+            for state in ("active", "inactive"):
+                for d in sorted((root / "plugins" / maker / state).iterdir()):
+                    where = d.relative_to(root).as_posix()
+                    if d.name == ".gitkeep":
+                        continue
+                    if d.name == "language-packs":  # the Language Packs tile, not a plugin
+                        continue
+                    if not d.is_dir() or not (d / "listing.json").is_file():
+                        bad.append(f"{where}: only <id>/listing.json plugin folders go here")
+                        continue
+                    if maker == "community" and [x.name for x in d.iterdir()] != ["listing.json"]:
+                        bad.append(f"{where}: a community plugin folder holds only listing.json; the code stays in its own repo")
+                    check_entry(d / "listing.json", bad, seen)
+            for f in sorted((root / "plugins" / maker).iterdir()):
+                if f.name not in ("active", "inactive", "README.md"):
+                    bad.append(f"{f.relative_to(root).as_posix()}: only active/ and inactive/ go here")
+        for f in sorted((root / "plugins").iterdir()):
+            if f.name not in ("official", "community", "README.md"):
+                bad.append(f"{f.relative_to(root).as_posix()}: plugins go in plugins/official/ or plugins/community/")
     print("\n".join(bad) if bad else f"{len(seen)} plugin file(s) look right" + (" and the plugin folder too" if a.src else ""))
     sys.exit(1 if bad else 0)
 

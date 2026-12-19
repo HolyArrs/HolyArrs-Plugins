@@ -1,5 +1,5 @@
 # Checks every plugin file against docs/template/plugin.schema.json, and builds
-# and tests the plugins we make ourselves (plugins/<id>/), on each pull request
+# and tests the plugins we make ourselves (plugins/official/<status>/<id>/), on each pull request
 # and push. Nothing is signed or uploaded here.
 name: HolyArrs Plugins - Check
 
@@ -60,12 +60,15 @@ jobs:
         env:
           BASE: origin/${{ github.base_ref }}
         run: |
-          for f in $(git diff --name-only --diff-filter=AM "$BASE"...HEAD -- 'catalog/active/*.json'); do
+          # A moved listing (renamed, for example active to inactive) is compared with its old path.
+          while read -r st a b; do
+            f=${b:-$a}; was=$a
+            case "$f" in plugins/*/active/*/listing.json) ;; *) continue ;; esac
             # The Language Packs tile is not a plugin; its packs come from HolyArrs-Languages.
-            [ "$(basename "$f")" = language-packs.json ] && continue
+            [ "$(basename "$(dirname "$f")")" = language-packs ] && continue
             # Only the translations changed: the plugin's source is the same, nothing to fetch.
             strip='del(.descriptions, .descriptions_for)'
-            if old=$(git show "$BASE:$f" 2>/dev/null) && [ "$(jq -S "$strip" <<<"$old")" = "$(jq -S "$strip" "$f")" ]; then continue; fi
+            if old=$(git show "$BASE:$was" 2>/dev/null) && [ "$(jq -S "$strip" <<<"$old")" = "$(jq -S "$strip" "$f")" ]; then continue; fi
             repo=$(jq -r .repo "$f"); commit=$(jq -r .commit "$f")
             case "$repo" in https://github.com/*/*) ;; *) echo "::error file=$f::repo must be an https://github.com/owner/name link"; exit 1;; esac
             dir=$(mktemp -d)
@@ -79,7 +82,7 @@ jobs:
             src="$dir${path:+/$path}"
             [ -d "$src" ] || { echo "::error file=$f::path $path is not a folder in the plugin repo"; exit 1; }
             python .github/scripts/check.py "$f" --src "$src"
-          done
+          done < <(git diff --name-status -M --diff-filter=AMR "$BASE"...HEAD)
 
   plugins-list:
     runs-on: ubuntu-latest
@@ -92,7 +95,7 @@ jobs:
           persist-credentials: false
       - id: find
         run: |
-          echo "folders=$(find plugins -mindepth 2 -maxdepth 2 -name go.mod -printf '%h\n' | sort | jq -Rcs 'split("\n") | map(select(length > 0))')" >> "$GITHUB_OUTPUT"
+          echo "folders=$(find plugins/official -mindepth 3 -maxdepth 3 -name go.mod -printf '%h\n' | sort | jq -Rcs 'split("\n") | map(select(length > 0))')" >> "$GITHUB_OUTPUT"
 
   plugins-test:
     needs: plugins-list

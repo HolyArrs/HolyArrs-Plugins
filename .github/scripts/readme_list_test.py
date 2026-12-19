@@ -30,7 +30,7 @@ with tempfile.TemporaryDirectory() as t:
     assert row.startswith("<tr><td nowrap><b>") and row.endswith("<td nowrap><code>2.0.0</code></td></tr>"), "one row per plugin, nowrap cells"
     (d / "a-plugin.png").write_bytes(b"png")
     withlogo = readme_list.render(out, d)
-    assert '<a href="catalog/active/a-plugin.json"><img src="catalog/active/a-plugin.png" width="20" height="20" align="absmiddle" alt="Ay">&nbsp;Ay</a>' in withlogo,         "a checked-in logo shows on one line with the name"
+    assert '<a href="a-plugin.json"><img src="a-plugin.png" width="20" height="20" align="absmiddle" alt="Ay">&nbsp;Ay</a>' in withlogo,         "a checked-in logo shows on one line with the name"
     assert "b-plugin.png" not in withlogo
     (d / "a-plugin.png").unlink()
     raw = "https://raw.githubusercontent.com/o/r/" + "a" * 40 + "/p/"
@@ -103,7 +103,7 @@ with tempfile.TemporaryDirectory() as t:
     assert r.returncode == 0, r.stdout + r.stderr
     pg = (pathlib.Path(t) / "pub" / "README.md").read_text(encoding="utf-8")
     assert 'srcset="assets/plugins-light.svg"' in pg and "docs/assets/plugins-" not in pg, "pictures sit next to the page"
-    assert 'href="https://github.com/HolyArrs/HolyArrs-Plugins/tree/main/catalog/active/tailscale.json"' in pg, "rows link to main"
+    assert 'href="https://github.com/HolyArrs/HolyArrs-Plugins/tree/main/plugins/official/active/tailscale/listing.json"' in pg, "rows link to main"
     assert "badge/plugins-" in pg and 'alt="downloads: 1,234"' in pg, pg
     b = json.loads((pathlib.Path(t) / "pub" / "badges" / "downloads.json").read_text(encoding="utf-8"))
     assert b["message"] == "1,234" and b["schemaVersion"] == 1, b

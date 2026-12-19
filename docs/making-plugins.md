@@ -107,7 +107,7 @@ func main() {
 
 | Field | Needed | Rules |
 |---|---|---|
-| `id` | Yes | Lowercase letters, digits and dashes, up to 64. Same as your entry file |
+| `id` | Yes | Lowercase letters, digits and dashes, up to 64. Same as your entry file's folder name |
 | `name` | Yes | Up to 40 characters |
 | `version` | Yes | The same number as your release tag, like `1.0.0`, with no `v` |
 | `author` | Yes | Up to 40 characters |
@@ -192,7 +192,7 @@ The last line prints the full commit. Keep it for the next step. Never move a ta
 
 ## 4. Add your entry file
 
-Your code stays in your own repo; `catalog/` only lists it, the same way it lists the plugins we make in `plugins/`. Fork this repo and copy [`template/plugin.json`](template/plugin.json) to `catalog/active/<id>.json`. The file name must match `id`. A full entry:
+Your code stays in your own repo; `plugins/community/` only lists it, the same way `plugins/official/` lists the plugins we make. Fork this repo and copy [`template/plugin.json`](template/plugin.json) to `plugins/community/active/<id>/listing.json`. The folder name must match `id`. A full entry:
 
 ```json
 {
@@ -223,7 +223,7 @@ Your code stays in your own repo; `catalog/` only lists it, the same way it list
 | `icon_url` | A direct https link to your logo, pinned to the commit |
 | `min_app_version` | The oldest HolyArrs it needs. 1.3.0 for new plugins |
 
-No other keys are allowed, `version` included: your tag is the version. A repo that holds several plugins can tag each one as `<id>-v1.0.0` (our own plugins in [`plugins/`](../plugins/) do). The template values are fake on purpose, and the check refuses them. The rules for this file live in [`template/plugin.schema.json`](template/plugin.schema.json); see [how the schema is used](template/README.md#how-the-schema-is-used).
+No other keys are allowed, `version` included: your tag is the version. A repo that holds several plugins can tag each one as `<id>-v1.0.0` (our own plugins in [`plugins/official/`](../plugins/official/) do). The template values are fake on purpose, and the check refuses them. The rules for this file live in [`template/plugin.schema.json`](template/plugin.schema.json); see [how the schema is used](template/README.md#how-the-schema-is-used).
 
 The logo can be PNG, JPEG, WebP or SVG, 16 to 4096 px a side, up to 2 MB. Square at 256 x 256 or larger looks best. We copy it to api.holyarrs.com/addons/plugins, so HolyArrs never loads it from your link.
 
@@ -235,7 +235,7 @@ From your fork, check your entry file and your plugin folder together. Our pull 
 
 ```sh
 pip install "jsonschema==4.23.0"
-python .github/scripts/check.py catalog/active/<id>.json --src /path/to/your/plugin
+python .github/scripts/check.py plugins/community/active/<id>/listing.json --src /path/to/your/plugin
 ```
 
 Fix every line it prints until it passes.
@@ -260,13 +260,13 @@ We start publishing after the merge. Our publish workflow checks out your repo a
 
 ## Pulling a plugin
 
-To pull your own plugin, open an issue or a pull request that moves its file to `catalog/inactive/`. [What inactive and blocked mean](../catalog/inactive/README.md).
+To pull your own plugin, open an issue or a pull request that moves its folder to `plugins/community/inactive/`. [What inactive and blocked mean](../plugins/README.md#inactive-plugins).
 
 ## When the check fails
 
 | The check says | What to do |
 |---|---|
-| `file name must be <id>.json` | Rename the entry file to match `id` |
+| `the folder name must be <id>` | Rename the plugin's folder to match `id` |
 | `id is still the template value` (or `repo`, `commit`) | Put in your own values |
 | `commit is a placeholder` | Use the full commit from `git rev-parse "<tag>^{commit}"` |
 | `does not match '^[0-9a-f]{40}$'` | The commit must be 40 lowercase hex characters, not a short one |
@@ -290,4 +290,4 @@ Still stuck? Ask on the [HolyArrs Community](https://community.holyarrs.com/c/he
 
 ## Languages
 
-Translating your plugin is not required, but it is encouraged. Write it in English; when we list a plugin, we translate its catalog description into every HolyArrs language. If you'd like, you can also translate your plugin's own text; anything left untranslated shows in English.
+Translating your plugin is not required, but it is encouraged. Write it in English; when we list a plugin, we translate its listing description into every HolyArrs language. If you'd like, you can also translate your plugin's own text; anything left untranslated shows in English.

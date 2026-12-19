@@ -3,7 +3,7 @@
     python .github/scripts/gallery.py [--stats stats.json] [--out docs/assets]
     python .github/scripts/gallery.py --alt     print the picture's alt text
 
-Reads catalog/active/*.json and, if given, stats.json (download counts). Writes
+Reads every plugins/*/active/<id>/listing.json and, if given, stats.json (download counts). Writes
 plugins-{dark,light}.svg with the first 3 plugins, plugins-more-{dark,light}.svg with the rest (shown
 under "See all" in the README), and a narrow -narrow.svg pair of each for phones. The picture holds no outside links or
 pictures (GitHub blocks those inside SVG) and no time stamp, so the file only
@@ -86,15 +86,15 @@ def data(raw, kind):
 def logo(folder, f, e):
     """The plugin's logo: a checked-in <id>.png/.svg, its icon at the pinned commit, or the generic glyph."""
     for ext in ("png", "svg"):
-        q = pathlib.Path(folder) / f"{f.stem}.{ext}"
+        q = f.parent / f"{pid(f)}.{ext}"
         if q.exists():
             d = data(q.read_bytes(), ext)
             if d:
                 return d
-    # Our own plugins live in this repo (plugins/<id>/): read the icon here, since a
-    # private repo's raw links don't load.
-    own = pathlib.Path(folder).parent.parent / "plugins" / str(e.get("id") or f.stem)
-    if own.is_dir():
+    # Our own plugins live in this repo (plugins/official/<status>/<id>/, next to their
+    # listing.json): read the icon here, since a private repo's raw links don't load.
+    own = f.parent
+    if f.name == LISTING:
         try:
             name = str(json.loads((own / "holyarrs-plugin.json").read_text(encoding="utf-8")).get("icon_file") or "")
         except Exception:
@@ -139,12 +139,36 @@ def live_ids(state=STATE):
 
 
 LANGS = "language-packs.json"  # The Language Packs tile; the packs come from HolyArrs-Languages
+LISTING = "listing.json"  # plugins/<official|community>/<active|inactive>/<id>/listing.json
+
+
+def pid(f):
+    """The plugin id a listing file stands for: its folder name (or, for a loose <id>.json, its name)."""
+    f = pathlib.Path(f)
+    return f.parent.name if f.name == LISTING else f.stem
+
+
+def listings(folder):
+    """The active listing files under folder (the plugins/ folder), sorted by id; Language Packs left out.
+    A folder of loose <id>.json files works too."""
+    folder = pathlib.Path(folder)
+    found = list(folder.glob("*.json")) + list(folder.glob(f"*/active/*/{LISTING}"))
+    return sorted((f for f in found if pid(f) != "language-packs"), key=lambda f: pid(f) + ".json")
+
+
+def lang_file(folder):
+    """The Language Packs listing: plugins/official/active/language-packs/listing.json."""
+    folder = pathlib.Path(folder)
+    for f in (folder / "official" / "active" / "language-packs" / LISTING, folder / LANGS):
+        if f.is_file():
+            return f
+    return folder / LANGS
 
 
 def language_entry(catalog, ver):
-    """Language packs as a catalog-style entry, from catalog/active/language-packs.json, when langs is set."""
+    """Language packs as a listing-style entry, from plugins/official/active/language-packs/listing.json, when langs is set."""
     try:
-        idx = json.loads((pathlib.Path(catalog) / LANGS).read_text(encoding="utf-8"))
+        idx = json.loads(lang_file(catalog).read_text(encoding="utf-8"))
         n = int(idx.get("count") or 0)
     except Exception:
         return None
@@ -156,13 +180,13 @@ def language_entry(catalog, ver):
 
 
 def load(folder, stats, live=None, langs=""):
-    """The catalog entries to show. With live (a set of ids), only plugins on the live signed list.
+    """The listings to show. With live (a set of ids), only plugins on the live signed list.
     With langs, Language packs is added at the end."""
     out = []
     lang = language_entry(folder, langs)
-    for f in sorted(x for x in pathlib.Path(folder).glob("*.json") if x.name != LANGS) + ([None] if lang else []):
+    for f in listings(folder) + ([None] if lang else []):
         if f is None:
-            e, f = lang, pathlib.Path(folder) / "language-packs.json"
+            e, f = lang, lang_file(folder)
             s = stats.get("language-packs") if isinstance(stats, dict) else None
             d = s.get("downloads", 0) if isinstance(s, dict) else 0
             out.append(dict(name=e["name"], desc=e["description"], authors=e["authors"], tag=e["tag"],
@@ -175,12 +199,12 @@ def load(folder, stats, live=None, langs=""):
             continue
         if not isinstance(e, dict):
             continue
-        if live is not None and e.get("id", f.stem) not in live:
+        if live is not None and e.get("id", pid(f)) not in live:
             continue
-        s = stats.get(e.get("id", f.stem)) if isinstance(stats, dict) else None
+        s = stats.get(e.get("id", pid(f))) if isinstance(stats, dict) else None
         d = s.get("downloads", 0) if isinstance(s, dict) else 0
         authors = [str(a) for a in e.get("authors") or []]
-        out.append(dict(name=str(e.get("name", f.stem)), desc=e.get("description", ""),
+        out.append(dict(name=str(e.get("name", pid(f))), desc=e.get("description", ""),
                         authors=authors, tag=version(e),
                         downloads=d if isinstance(d, int) else 0,
                         logo=logo(folder, f, e), avatar=avatar(authors[0]) if authors else ""))
@@ -336,7 +360,7 @@ def main(argv=None):
     a = argparse.ArgumentParser()
     a.add_argument("--stats")
     a.add_argument("--out", default=str(root / "docs" / "assets"))
-    a.add_argument("--plugins", default=str(root / "catalog" / "active"))
+    a.add_argument("--plugins", default=str(root / "plugins"))
     a.add_argument("--alt", action="store_true")
     a.add_argument("--state", default=str(STATE), help="the record of the live lists; only plugins on it are drawn")
     o = a.parse_args(argv)

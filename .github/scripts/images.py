@@ -10,7 +10,7 @@ there through its own server.
   images.py avatars --out SITE LOGIN...
         writes SITE/images/avatars/<login>-64.webp from github.com/<login>.png
   images.py authors ROOT
-        prints every GitHub login named in ROOT/catalog/active/*.json
+        prints every GitHub login named in ROOT/plugins/*/active/<id>/listing.json
 
 Accepted: PNG, JPEG, WebP and SVG, up to 2 MB and 4096 x 4096. SVG is drawn
 to pixels (scripts, links and outside files are never followed), so only
@@ -143,8 +143,8 @@ def avatar(login, data, out):
 
 def authors(root):
     seen = []
-    for f in sorted((pathlib.Path(root) / "catalog" / "active").glob("*.json")):
-        if f.name == "language-packs.json":
+    for f in sorted(pathlib.Path(root).glob("plugins/*/active/*/listing.json"), key=lambda f: f.parent.name + ".json"):
+        if f.parent.name == "language-packs":
             continue
         for a in json.loads(f.read_text(encoding="utf-8")).get("authors") or []:
             if LOGIN_RE.match(a) and a not in seen:

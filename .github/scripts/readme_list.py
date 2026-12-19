@@ -1,8 +1,8 @@
 """Writes the plugin list page for the published branch: the gallery and a table of the plugins people can
-install, the entries in catalog/active/*.json whose id is on the live signed list (the record in
-state/lists.json on the published branch, written after every publish, block or removal). A plugin in
-catalog/active that isn't published yet doesn't show. Language packs (catalog/active/language-packs.json)
-links to HolyArrs-Languages. It also writes badges/plugins.json and badges/downloads.json, the shields.io
+install, the listings in plugins/*/active/<id>/listing.json whose id is on the live signed list (the
+record in state/lists.json on the published branch, written after every publish, block or removal). An
+active plugin that isn't published yet doesn't show. Language packs
+(plugins/official/active/language-packs/listing.json) links to HolyArrs-Languages. It also writes badges/plugins.json and badges/downloads.json, the shields.io
 endpoint files the README on main reads, so main never needs a commit when the list changes.
 
     python .github/scripts/readme_list.py --out DIR [--state DIR/state/lists.json] [--stats stats.json]
@@ -12,7 +12,8 @@ total, so the downloads badge is the sum of the downloads of the plugins on the 
 
 The table sits between <!-- plugins:start --> and <!-- plugins:end -->, the gallery picture between
 <!-- gallery:start --> and <!-- gallery:end -->.
-The logo is catalog/active/<id>.png or .svg when checked in, else the icon_file from the plugin's own
+The logo is <id>.png or .svg next to the listing when checked in, else our own plugin's icon in its
+folder, else the icon_file from the plugin's own
 holyarrs-plugin.json at the entry's pinned commit (raw.githubusercontent.com), used only when it loads,
 so the row never shows a broken picture; with no logo the generic docs/assets/plugin-glyph.svg shows.
 The table is plain HTML with nowrap cells (GitHub keeps nowrap), so picture and name never wrap apart.
@@ -71,25 +72,33 @@ def item(href, src, alt, text):
     return f'<a href="{href}">{pic(src, alt)}&nbsp;{text}</a>'
 
 
-def own_logo(folder, pid):
-    """Our own plugins live in this repo (plugins/<id>/): link their icon here."""
-    own = folder.parent.parent / "plugins" / pid
+def rel(folder, f):
+    """f as a link from the repo root (from folder when f is outside the repo)."""
+    f = pathlib.Path(f)
+    return f.relative_to(root).as_posix() if f.is_relative_to(root) else f.relative_to(folder).as_posix()
+
+
+def own_logo(folder, f):
+    """Our own plugins live in this repo, next to their listing.json: link their icon here."""
+    if f.name != gallery.LISTING:
+        return ""
+    own = f.parent
     try:
         name = str(json.loads((own / "holyarrs-plugin.json").read_text(encoding="utf-8")).get("icon_file") or "")
     except Exception:
         name = ""
     for n in ([name] if name and ".." not in name.split("/") else []) + ["icon.svg", "icon.png"]:
         if (own / n).is_file():
-            return f"plugins/{pid}/{n}"
+            return rel(folder, own / n)
     return ""
 
 
 def table(folder, live=None, langs=""):
     rows = []
     lang = gallery.language_entry(folder, langs)
-    for f in sorted(x for x in folder.glob("*.json") if x.name != gallery.LANGS) + ([None] if lang else []):
+    for f in gallery.listings(folder) + ([None] if lang else []):
         if f is None:
-            rows.append(f'<tr><td nowrap><b>{item("https://github.com/HolyArrs/HolyArrs-Languages", "plugins/language-packs/icon.svg" if (folder.parent.parent / "plugins/language-packs/icon.svg").is_file() else GLYPH, lang["name"], lang["name"])}</b></td>'
+            rows.append(f'<tr><td nowrap><b>{item("https://github.com/HolyArrs/HolyArrs-Languages", own_logo(folder, gallery.lang_file(folder)) or GLYPH, lang["name"], lang["name"])}</b></td>'
                         f"<td>{esc(lang['description'])}</td>"
                         f'<td nowrap>{item("https://github.com/CoderLuii", "https://github.com/CoderLuii.png?size=40", "", "CoderLuii")}</td>'
                         f"<td nowrap><code>{esc(lang['tag'])}</code></td></tr>")
@@ -100,14 +109,14 @@ def table(folder, live=None, langs=""):
             continue
         if not isinstance(e, dict):
             continue
-        if live is not None and e.get("id", f.stem) not in live:
+        if live is not None and e.get("id", gallery.pid(f)) not in live:
             continue
         who = ", ".join(item(f"https://github.com/{esc(a)}", f"https://github.com/{esc(a)}.png?size=40", "", esc(a))
                         for a in e.get("authors") or [])
-        name = esc(e.get("name", f.stem))
-        logo = next((f"catalog/active/{p.name}" for p in (folder / f"{f.stem}.png", folder / f"{f.stem}.svg")
-                     if p.exists()), "") or own_logo(folder, e.get("id", f.stem)) or remote_logo(e) or GLYPH
-        rows.append(f'<tr><td nowrap><b>{item(f"catalog/active/{f.name}", logo, name, name)}</b></td>'
+        name = esc(e.get("name", gallery.pid(f)))
+        logo = next((rel(folder, p) for p in (f.parent / f"{gallery.pid(f)}.png", f.parent / f"{gallery.pid(f)}.svg")
+                     if p.exists()), "") or own_logo(folder, f) or remote_logo(e) or GLYPH
+        rows.append(f'<tr><td nowrap><b>{item(rel(folder, f), logo, name, name)}</b></td>'
                     f"<td>{esc(e.get('description', ''))}</td><td nowrap>{who}</td>"
                     f"<td nowrap><code>{esc(gallery.version(e))}</code></td></tr>")
     if not rows:
@@ -126,12 +135,12 @@ def picture(plugins):
     """The first plugins as a picture, then a "See all" fold with the rest."""
     first, rest = plugins[:gallery.FIRST], plugins[gallery.FIRST:]
     alt = gallery.alt(first).replace('"', "&quot;")
-    out = ('<a href="catalog/active/"><picture>' + sources("plugins")
+    out = ('<a href="plugins/"><picture>' + sources("plugins")
            + f'<img src="docs/assets/plugins-dark.svg" width="100%" alt="{alt}"></picture></a>')
     if rest:
         more = gallery.alt(rest, "More plugins").replace('"', "&quot;")
         out += (f'\n\n<details>\n<summary><b>See all {len(plugins)} plugins</b></summary>\n\n'
-                '<a href="catalog/active/"><picture>' + sources("plugins-more")
+                '<a href="plugins/"><picture>' + sources("plugins-more")
                 + f'<img src="docs/assets/plugins-more-dark.svg" width="100%" alt="{more}"></picture></a>\n\n</details>')
     return out
 
@@ -195,8 +204,8 @@ def page(folder, live, langs, stats):
     """The published branch's README.md: the gallery and the table of the plugins on the live list.
     The rows link to main; the pictures are next to the page in assets/."""
     text = render(PAGE, folder, live, langs, stats or {})
-    text = text.replace('href="catalog/', f'href="{REPO}/tree/main/catalog/')
-    text = re.sub(r'src="(catalog/|plugins/|docs/assets/plugin-glyph)', lambda m: f'src="{MAIN_RAW}{m.group(1)}', text)
+    text = text.replace('href="plugins/', f'href="{REPO}/tree/main/plugins/')
+    text = re.sub(r'src="(plugins/|docs/assets/plugin-glyph)', lambda m: f'src="{MAIN_RAW}{m.group(1)}', text)
     return text.replace('srcset="docs/assets/', 'srcset="assets/').replace('src="docs/assets/', 'src="assets/')
 
 
@@ -223,7 +232,7 @@ def main():
         if not isinstance(stats, dict):
             stats = {}
     live = gallery.live_ids(state)
-    folder = root / "catalog" / "active"
+    folder = root / "plugins"
     out.mkdir(parents=True, exist_ok=True)
     (out / "README.md").write_text(page(folder, live, True, stats), encoding="utf-8", newline="\n")
     (out / "badges").mkdir(exist_ok=True)

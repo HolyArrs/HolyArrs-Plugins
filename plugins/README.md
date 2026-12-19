@@ -1,24 +1,27 @@
-# Our plugins
+# Plugins
 
-This folder holds the plugins the HolyArrs team makes itself, one folder each (for example [`tailscale/`](tailscale/)).
+Every plugin has one folder here, sorted by who makes it and whether it takes new installs:
 
-We build, review and sign them the same way as everyone's. Each one has an entry in [`../catalog/`](../catalog/), just like a community plugin. Community plugins live in their authors' own repos and are listed in the catalog too.
-
-Each of ours is released with its own tag, named after the folder and the version, like `tailscale-v1.0.0`. The catalog entry points at that tag and its commit.
-
-## Build and test one
-
-Every plugin is one Go program. From its folder:
-
-```sh
-cd tailscale
-go vet ./...
-go test ./...
-go build -trimpath .
+```text
+official/active/<id>/     plugins the HolyArrs team makes: listing.json and the code
+official/inactive/<id>/
+community/active/<id>/    everyone else's plugins: listing.json only, the code stays in the maker's repo
+community/inactive/<id>/
 ```
 
-To make your own, start with [making a plugin](../docs/making-plugins.md).
+`listing.json` is the plugin's listing: where its code lives and which tag and commit we build. The folder name is the plugin's id.
 
-## Languages
+- [Our plugins](official/README.md)
+- [Community plugins](community/README.md)
 
-Translating your plugin is not required, but it is encouraged. Write it in English; when we list a plugin, we translate its catalog description into every HolyArrs language. If you'd like, you can also translate your plugin's own text; anything left untranslated shows in English.
+## Inactive plugins
+
+Plugins in an `inactive/` folder take no new installs. A plugin's folder moves from `active/` to `inactive/` (inside the same `official/` or `community/` folder) when:
+
+- it's retired, because its maker stopped work on it or we decommissioned it,
+- its maker asks us to pull it, or
+- it's blocked for a security hole or another serious problem.
+
+We move the folder. Copies people already have keep running, unless a version is harmful.
+
+A harmful version is also blocked. HolyArrs then refuses to install it and switches off running copies within 6 hours.

@@ -1,8 +1,8 @@
 # Builds one plugin version, adds it to the signed plugin list, and uploads it
 # to api.holyarrs.com/addons/plugins (R2 bucket holyarrs-plugins).
-# The source is the entry file catalog/active/<id>.json: the repo at its exact
+# The source is the listing file plugins/<official|community>/active/<id>/listing.json: the repo at its exact
 # commit (the tag must point there). That is an author's own repo, or this repo
-# for our own plugins (plugins/<id>, tagged <id>-v<version>).
+# for our own plugins (plugins/official/<status>/<id>, tagged <id>-v<version>).
 # The source archive is made from that same commit.
 #
 # Two jobs, so author code never shares a runner with a secret:
@@ -51,6 +51,7 @@ jobs:
       contents: read
     outputs:
       app_sha: ${{ steps.check.outputs.app_sha }}
+      entry: ${{ steps.check.outputs.entry }}
       sums: ${{ steps.pack.outputs.sums }}
     steps:
       - name: Get this repo
@@ -86,8 +87,13 @@ jobs:
           fi
           echo "app_sha=$SHA" >> "$GITHUB_OUTPUT"
           # The entry file names the source; check.py already passed on main.
-          ENTRY="list/catalog/active/$IN_ID.json"
-          [ -f "$ENTRY" ] || { echo "$ENTRY is missing; only listed plugins are published"; exit 1; }
+          # The listing is plugins/official/active/<id>/listing.json or plugins/community/active/<id>/listing.json.
+          ENTRY=""
+          for m in official community; do
+            [ -f "list/plugins/$m/active/$IN_ID/listing.json" ] && ENTRY="list/plugins/$m/active/$IN_ID/listing.json"
+          done
+          [ -n "$ENTRY" ] || { echo "plugins/*/active/$IN_ID/listing.json is missing; only listed plugins are published"; exit 1; }
+          echo "entry=$ENTRY" >> "$GITHUB_OUTPUT"
           python3 - "$ENTRY" "$IN_VERSION" >> "$GITHUB_OUTPUT" <<'PY'
           import json, re, sys
           e = json.load(open(sys.argv[1]))
@@ -169,7 +175,8 @@ jobs:
         env:
           PLUGIN_ID: ${{ inputs.id }}
           SRC: ${{ steps.src.outputs.dir }}
-        run: python3 list/.github/scripts/check.py "list/catalog/active/$PLUGIN_ID.json" --src "$SRC"
+          ENTRY: ${{ steps.check.outputs.entry }}
+        run: python3 list/.github/scripts/check.py "$ENTRY" --src "$SRC"
 
       # The logo is copied to api.holyarrs.com/addons/plugins so the app never loads it
       # from an author's site. Developer pictures are fetched by the sign job.
@@ -177,13 +184,14 @@ jobs:
         env:
           PLUGIN_ID: ${{ inputs.id }}
           SRC: ${{ steps.src.outputs.dir }}
+          ENTRY: ${{ steps.check.outputs.entry }}
         run: |
           OUT="$RUNNER_TEMP/out/site"
           mkdir -p "$OUT"
           # icon_url (an https link to the logo) from the listing file, else
           # from holyarrs-plugin.json; icon_file is a logo inside the source.
           # One field per line: the link, then the file.
-          mapfile -t F < <(python3 - "list/catalog/active/$PLUGIN_ID.json" "$SRC/holyarrs-plugin.json" <<'PY'
+          mapfile -t F < <(python3 - "$ENTRY" "$SRC/holyarrs-plugin.json" <<'PY'
           import json, os, re, sys
           listing = json.load(open(sys.argv[1])) if os.path.exists(sys.argv[1]) else {}
           meta = json.load(open(sys.argv[2]))
@@ -297,6 +305,7 @@ jobs:
       - name: Check every hash from the build job
         env:
           SUMS: ${{ needs.build.outputs.sums }}
+          ENTRY: ${{ needs.build.outputs.entry }}
           PLUGIN_ID: ${{ inputs.id }}
           PLUGIN_VERSION: ${{ inputs.version }}
         run: |
@@ -304,7 +313,7 @@ jobs:
           bash list/.github/scripts/artifact.sh verify "$IN" "$SUMS"
           bash list/.github/scripts/artifact.sh paths "$IN" "$PLUGIN_ID" "$PLUGIN_VERSION"
           # Developer pictures come only from the reviewed listing's authors, never from the build.
-          python3 - "list/catalog/active/$PLUGIN_ID.json" > "$RUNNER_TEMP/devs.txt" <<'PY'
+          python3 - "$ENTRY" > "$RUNNER_TEMP/devs.txt" <<'PY'
           import json, re, sys
           for d in dict.fromkeys(str(x) for x in (json.load(open(sys.argv[1])).get("authors") or [])):
               if re.fullmatch(r"[A-Za-z0-9-]{1,39}", d):

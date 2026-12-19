@@ -14,14 +14,14 @@ The build job has no secrets. The signing key lives only in a separate job that 
 <a id="the-three-files"></a>
 ## Ours and the community's
 
-The `plugins/` folder in this repo holds only the plugins we make ourselves. Community plugins stay in their authors' own repos and are listed in `catalog/` the same way ours are. Every plugin, ours included, goes through the same review and signing.
+Every plugin has a folder in `plugins/`: `plugins/official/` for the plugins we make ourselves (their listing and their code), `plugins/community/` for everyone else's (only the listing; the code stays in the author's own repo). Every plugin, ours included, goes through the same review and signing.
 
 ## The three files
 
 | File | Where it lives | Who writes it | What it's for |
 |---|---|---|---|
 | `holyarrs-plugin.json` | Your plugin folder, next to `go.mod` | You | Everything people see on the Plugins page: name, author, descriptions, steps, category, licence, support, logo, the websites it calls, its settings and the oldest HolyArrs it needs. |
-| `catalog/active/<id>.json` | This repo | You, through a pull request | The pointer: where your code lives and which tag and commit we build. |
+| `plugins/community/active/<id>/listing.json` | This repo | You, through a pull request | The pointer: where your code lives and which tag and commit we build. |
 | `docs/template/plugin.schema.json` | This repo | Us only | The rules for the entry file. Your editor and our check use it. It doesn't cover `holyarrs-plugin.json`; `check.py --src` tests that one. |
 
 ## What you write and what we add
@@ -41,7 +41,7 @@ After each publish, block or removal the workflow writes the record of the live 
 
 ## Languages
 
-Translating your plugin is not required, but it is encouraged. Write it in English; when we list a plugin, we translate its catalog description into every HolyArrs language. If you'd like, you can also translate your plugin's own text; anything left untranslated shows in English.
+Translating your plugin is not required, but it is encouraged. Write it in English; when we list a plugin, we translate its listing description into every HolyArrs language. If you'd like, you can also translate your plugin's own text; anything left untranslated shows in English.
 
 ## What happens in HolyArrs
 
@@ -63,4 +63,4 @@ Install, start, settings, crashes, updates and blocks are covered step by step i
 
 These rules hold when the host has every sandbox feature. On older kernels some locks can be missing; [what changes then](plugin-api.md#when-the-sandbox-is-weaker). The exact variables and limits are in the [plugin reference](plugin-api.md#the-sandbox).
 
-Plugins we retire or pull move to `catalog/inactive/`; see [what that means](../catalog/inactive/README.md).
+Plugins we retire or pull move from `active/` to `inactive/` in their `plugins/official/` or `plugins/community/` folder; see [what that means](../plugins/README.md#inactive-plugins).
