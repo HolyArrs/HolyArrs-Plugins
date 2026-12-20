@@ -1,7 +1,7 @@
 # Plugins you can install
 
 <p>
-  <img src="https://img.shields.io/badge/downloads-2%2C477-e5484d?style=flat-square" alt="downloads: 2,477">
+  <img src="https://img.shields.io/badge/downloads-1%2C837-e5484d?style=flat-square" alt="downloads: 1,837">
   <img src="https://img.shields.io/badge/plugins-13-24292f?style=flat-square" alt="plugins: 13">
 </p>
 
