@@ -1,0 +1,126 @@
+# Checks every plugin file against docs/template/plugin.schema.json, and builds
+# and tests the plugins we make ourselves (plugins/official/<status>/<id>/), on each pull request
+# and push. Nothing is signed or uploaded here.
+name: HolyArrs Plugins - Check
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install the schema checker
+        run: python -m pip install --disable-pip-version-check "jsonschema==4.23.0"
+      - name: Check the plugin files
+        run: |
+          python .github/scripts/check.py
+          python .github/scripts/check_test.py
+      # The list page and the gallery are drawn on the published branch after each publish; only their tests run here.
+      - name: Test the list page and gallery tools
+        run: |
+          python .github/scripts/readme_list_test.py
+          python .github/scripts/gallery_test.py
+      - name: Install the picture tools
+        run: |
+          sudo apt-get install -y --no-install-recommends libcairo2 >/dev/null
+          python -m pip install --disable-pip-version-check "pillow==11.3.0" "cairosvg==2.8.2"
+      - name: Test the picture tools
+        run: |
+          python .github/scripts/images_test.py
+
+  plugin-source:
+    # Checks the plugin's own repo at the pinned commit, so a bad
+    # holyarrs-plugin.json (for example a too-long whats_new) fails here.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --disable-pip-version-check "jsonschema==4.23.0"
+      - name: Check each changed entry against its plugin repo
+        env:
+          BASE: origin/${{ github.base_ref }}
+        run: |
+          # A moved listing (renamed, for example active to inactive) is compared with its old path.
+          while read -r st a b; do
+            f=${b:-$a}; was=$a
+            case "$f" in plugins/*/active/*/listing.json) ;; *) continue ;; esac
+            # The Language Packs tile is not a plugin; its packs come from HolyArrs-Languages.
+            [ "$(basename "$(dirname "$f")")" = language-packs ] && continue
+            # Only the translations changed: the plugin's source is the same, nothing to fetch.
+            strip='del(.descriptions, .descriptions_for)'
+            if old=$(git show "$BASE:$was" 2>/dev/null) && [ "$(jq -S "$strip" <<<"$old")" = "$(jq -S "$strip" "$f")" ]; then continue; fi
+            repo=$(jq -r .repo "$f"); commit=$(jq -r .commit "$f")
+            case "$repo" in https://github.com/*/*) ;; *) echo "::error file=$f::repo must be an https://github.com/owner/name link"; exit 1;; esac
+            dir=$(mktemp -d)
+            git init -q "$dir"
+            git -C "$dir" fetch -q --depth 1 "$repo" "$commit"
+            git -C "$dir" checkout -q FETCH_HEAD
+            # "path" is the plugin's folder inside its repo, checked as the publish step does:
+            # no links anywhere in the checkout, then only that folder.
+            path=$(jq -r '.path // ""' "$f")
+            bash .github/scripts/artifact.sh links "$dir"
+            src="$dir${path:+/$path}"
+            [ -d "$src" ] || { echo "::error file=$f::path $path is not a folder in the plugin repo"; exit 1; }
+            python .github/scripts/check.py "$f" --src "$src"
+          done < <(git diff --name-status -M --diff-filter=AMR "$BASE"...HEAD)
+
+  plugins-list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      folders: ${{ steps.find.outputs.folders }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: find
+        run: |
+          echo "folders=$(find plugins/official -mindepth 3 -maxdepth 3 -name go.mod -printf '%h\n' | sort | jq -Rcs 'split("\n") | map(select(length > 0))')" >> "$GITHUB_OUTPUT"
+
+  plugins-test:
+    needs: plugins-list
+    if: needs.plugins-list.outputs.folders != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        folder: ${{ fromJSON(needs.plugins-list.outputs.folders) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: ${{ matrix.folder }}/go.mod
+          cache-dependency-path: ${{ matrix.folder }}/go.sum
+      - name: Build
+        working-directory: ${{ matrix.folder }}
+        env:
+          CGO_ENABLED: "0"
+        run: |
+          go vet ./...
+          go build ./...
+      - name: Test
+        working-directory: ${{ matrix.folder }}
+        run: go test ./...
