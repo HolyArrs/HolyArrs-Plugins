@@ -1,4 +1,5 @@
 name: Report a plugin
+type: Bug
 description: A plugin is broken, misleading or does something it shouldn't.
 body:
   - type: input
