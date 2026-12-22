@@ -226,7 +226,7 @@ Left to do: <anything not done, or "nothing">
 
 ## 10. Every permission
 
-The full list, HolyArrs 1.3.0. Put the names you need in `access.actions`. A parent covers its children: `library.read` includes every `library.*.read`. Anything ending in `.delete`, any `files.*.change`, `network.forward` and `sources.downloader` show a red warning at install. Ask for the fewest you need; reviewers refuse permissions the code doesn't use.
+The full list, HolyArrs 1.4.12. Put the names you need in `access.actions`. A parent covers its children: `library.read` includes every `library.*.read`. Permissions that reach further than they sound show a red warning at install: they are the ones marked Red warning below. Ask for the fewest you need; reviewers refuse permissions the code doesn't use.
 
 ### Library
 
@@ -238,7 +238,7 @@ Your movies, shows and music, with collections, tags, hidden and never-add lists
 | `library.change` | Add movies and shows, edit them and their seasons and episodes, follow or unfollow them, move and rename their files, rescan, refresh or search for them, manage versions and leftover files, and set which subtitles you want. Includes every library.*.change below. | A list importer that adds titles |
 | `library.delete` | Red warning. Delete a title, remove one version of a title, or remove a whole collection. | A cleanup tool for watched movies |
 | `library.artwork.read` | Load the posters and other artwork HolyArrs has stored. | A screensaver of your posters |
-| `library.artwork.set` | Save a poster or other artwork for a title. | A custom poster plugin |
+| `library.artwork.set` | Red warning. Save a poster or other artwork for a title. | A custom poster plugin |
 | `library.collections.read` | List collections, like a film series, and see what’s in each. | Finding the missing film in a series |
 | `library.extras.read` | Find and play trailers and other extras. | A trailer reel |
 | `library.hidden.read` | See the titles you’ve hidden. | A sync that skips hidden titles |
@@ -273,10 +273,11 @@ Requests, request limits, and the names of people on the server.
 |---|---|---|
 | `requests.read` | Read requests and their parts, who asked, request limits, and turned-down titles. | A daily request digest |
 | `requests.change` | Make a request, cancel one, and clear turned-down titles. | A chat bot that takes requests |
-| `requests.approve.change` | Approve, turn down or remove other people’s requests. | Auto-approving trusted friends |
+| `requests.approve.change` | Red warning. Approve, turn down or remove other people’s requests. | Auto-approving trusted friends |
 | `requests.limits.read` | See each person’s request limit. | A limits report |
-| `requests.limits.change` | Change a person’s request limit. | Raising limits on weekends |
+| `requests.limits.change` | Red warning. Change a person’s request limit. | Raising limits on weekends |
 | `requests.users.read` | See the names of people on your server, and nothing else about them. | Showing who asked in a chat bot |
+| `requests.list-source` | Offer lists of titles that the owner can add as an Outside list (HolyArrs 1.4.3+). Held back: works only when the owner starts HolyArrs with `plugin_lists` in `HOLYARRS_FLAGS`. | A list from another tracking site |
 
 ### Downloads
 
@@ -304,6 +305,10 @@ Downloads, held releases, decisions, release search and pick rules. Download cli
 | `downloads.sources.control` | Pause, resume or test one search source, or run a test search on every enabled source. | Pausing a source that keeps failing |
 | `sources.releases` | Add a search source of its own, like an indexer. | A plugin for a new site |
 | `sources.downloader` | Red warning. Act as a download client. | A plugin that downloads from a new service |
+| `sources.botcheck` | Red warning. Open a source’s pages behind a bot check. It’s handed the page address, key included (HolyArrs 1.3.2+). | A bot check solver |
+| `sources.import-check` | Red warning. Look at every finished download before it’s imported, and let it in or turn it down (HolyArrs 1.4.0+). | A check for broken files |
+| `sources.import-replace` | Red warning. Hand back other files to import in place of the download’s. Needs `sources.import-check` too, and a folder with read and write access (HolyArrs 1.4.2+). | A transcoder |
+| `sources.release-policy` | Advise which releases to take, where the owner’s quality rules name the plugin (HolyArrs 1.4.0+). | Preferring releases a guide rates highly |
 
 ### Media files
 
@@ -315,14 +320,16 @@ Library folders, the holding folder, renaming, imports, subtitles and streaming.
 | `files.delete` | Red warning. Permanently delete media files, including emptying the holding folder. | A cleanup plugin that empties the holding folder after 30 days |
 | `files.folders.read` | See your library folders and what tidying them would change. It can’t change them. | A disk space report |
 | `files.holding.read` | See deleted media files waiting in the holding folders, like a recycle bin. | A report of what’s waiting to be emptied |
-| `files.holding.change` | Put deleted media files back from the holding folders. | Restoring something deleted by mistake |
+| `files.holding.change` | Red warning. Put deleted media files back from the holding folders. | Restoring something deleted by mistake |
 | `files.import.read` | See past imports. |  |
-| `files.import.change` | Scan a folder and import files from it by hand. | An importer for a drop folder |
+| `files.import.change` | Red warning. Scan a folder and import files from it by hand. | An importer for a drop folder |
 | `files.rename.read` | Preview how files would be renamed. |  |
-| `files.rename.change` | Rename files. |  |
+| `files.rename.change` | Red warning. Rename files. |  |
 | `files.subtitles.read` | See subtitle languages and which titles are missing subtitles. |  |
-| `files.subtitles.change` | Search for subtitles, and sync, clean or turn down a subtitle. | A subtitle fixer |
+| `files.subtitles.change` | Red warning. Search for subtitles, and sync, clean or turn down a subtitle. | A subtitle fixer |
 | `files.subtitle-sites.read` | List your subtitle sites. Not their passwords. |  |
+| `files.process` | Red warning. Write a new copy of each new video, which HolyArrs checks and then uses in place of the original. Needs a folder with read and write access that holds the library (HolyArrs 1.4.2+). Held back: works only with `process_files` in `HOLYARRS_FLAGS`. | Removing audio tracks you don’t want |
+| `sources.subtitles` | Red warning. Add subtitles it makes beside your videos (HolyArrs 1.4.0+). | A speech-to-text plugin |
 | `media.stream` | Play a file from a folder you approved. From a plugin page, ask HolyArrs to play it: HolyArrs shows its own player and your page controls it. Only the owner can play from plugin pages in 1.3.0. | A media player page |
 
 ### Alerts
@@ -338,7 +345,7 @@ Events, messages, reports and sending alerts.
 | `alerts.messages.change` | Mark messages as read. |  |
 | `alerts.reports.read` | Read reports. |  |
 | `alerts.reports.change` | File a report, mark it fixed, or reopen it. | Reporting a file with bad audio |
-| `alerts.webhooks.send` | Send a webhook. | A home automation trigger |
+| `alerts.webhooks.send` | Red warning. Send a webhook. | A home automation trigger |
 
 ### Media servers
 
@@ -348,6 +355,7 @@ What's playing, and starting a library scan.
 |---|---|---|
 | `media-servers.read` | List your media servers, their libraries, and watch links. Not their passwords. | A “watch now” link |
 | `media-servers.change` | Choose which libraries on a media server HolyArrs uses. |  |
+| `media-servers.provider` | Act as a media server: refresh its library, list its people and share what they watched (HolyArrs 1.4.0+). | Support for another media server |
 
 ### Network and pages
 
@@ -357,10 +365,10 @@ Forwarding, plugin pages, Home widgets, title page sections, MCP tools, metadata
 |---|---|---|
 | `pages.add` | Add a page under Plugins. | A stats page |
 | `pages.home-widget` | Add a widget to Home. | A disk space widget |
-| `pages.title-section` | Add a section to title pages. | Ratings from another site |
+| `pages.title-section` | Red warning. Add a section to title pages. | Ratings from another site |
 | `assistant.tools` | Add your own tools to HolyArrs’ MCP connection. They show up in your AI client next to the built-in ones, only for people allowed to use them. | A Trakt plugin that adds “find similar on Trakt” |
 | `network.forward` | Red warning. Make HolyArrs reachable from outside your home network, as Tailscale does. | A remote access plugin |
-| `sources.metadata` | Add a place HolyArrs gets title info from. | An extra anime info source |
+| `sources.metadata` | Red warning. Add a place HolyArrs gets title info from. | An extra anime info source |
 | `system.health.read` | Read health checks, their states, and disk space. | A health widget |
 | `system.health.change` | Run the health checks now. |  |
 | `system.jobs.read` | See running and past jobs. | A progress bar |
@@ -370,6 +378,7 @@ Forwarding, plugin pages, Home widgets, title page sections, MCP tools, metadata
 | `system.schedules.read` | See scheduled jobs. |  |
 | `system.schedules.change` | Change when a scheduled job runs. |  |
 | `system.schedules.run` | Run a scheduled job now. | A “refresh now” button |
+| `system.gpu` | Red warning. Use the graphics card, and see details about the computer and what runs on it. The owner must also run HolyArrs with `HOLYARRS_PLUGIN_GPU=true` (HolyArrs 1.4.2+). | A video encoder |
 
 ### Never granted
 
