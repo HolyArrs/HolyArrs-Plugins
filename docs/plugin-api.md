@@ -56,7 +56,7 @@ The Tailscale plugin, which we make, gets two more: `HOLYARRS_PLUGIN_TARGET` (Ho
 
 ## Settings
 
-A plugin lists its settings in the manifest under `settings`. Up to 20. The Plugins page builds the form from them. These are the limits our check enforces when you submit. This table is the only copy; other pages link here.
+A plugin lists its settings in the manifest under `settings`. Up to 100. The Plugins page builds the form from them. These are the limits our check enforces when you submit. This table is the only copy; other pages link here.
 
 | Field | Rule |
 |---|---|
