@@ -1,6 +1,6 @@
 # Adding a plugin
 
-A pull request adds one file, `plugins/community/active/<id>/listing.json`, for one plugin. The guide is [docs/making-plugins.md](../docs/making-plugins.md).
+A pull request adds one file, `plugins/community/active/<id>/listing.json`, for one plugin. The guide is [docs/making-plugins.md](../docs/making-plugins.md). [The form on holyarrs.com](https://holyarrs.com/add-ons/plugins/submit/) writes that file and opens the pull request for you.
 
 Before you open it, run the check on your entry file and your plugin folder:
 
