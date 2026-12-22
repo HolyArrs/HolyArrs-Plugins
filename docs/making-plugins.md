@@ -14,6 +14,8 @@ Plugins arrive with HolyArrs 1.3.0. A HolyArrs plugin is one small Go program (p
 5. Run our check.
 6. Open a pull request.
 
+After step 3 you can use [the form on holyarrs.com](https://holyarrs.com/add-ons/plugins/submit/) instead. Sign in with GitHub, pick your repository and tag, and run the check. When you press Submit, it writes the entry file and opens the pull request from your account, so steps 4 to 6 are done.
+
 ## 1. Write it
 
 Your plugin folder sits at the root of your repo or in a subfolder. It holds:
@@ -26,7 +28,7 @@ icon.svg              (your logo, .svg or .png, required)
 LICENSE               (at the repo root is fine)
 ```
 
-No links (symlinks) and no special files. No prebuilt programs.
+No links (symlinks) anywhere in the repo, not even outside the plugin folder, and no special files. No prebuilt programs.
 
 ### The program
 
@@ -231,7 +233,7 @@ You don't touch the README: the plugin list and its pictures are redrawn on the 
 
 ## 5. Run the check
 
-From your fork, check your entry file and your plugin folder together. Our pull request check only tests the entry file, so run this yourself:
+From your fork, check your entry file and your plugin folder together. The check on your pull request looks at both too, so this saves you a round:
 
 ```sh
 pip install "jsonschema==4.23.0"
@@ -253,7 +255,7 @@ We start publishing after the merge. Our publish workflow checks out your repo a
 
 ## Updates
 
-- **New version.** Push a new tag, then open a pull request that changes `tag` and `commit` in your entry file. Update `whats_new` in `holyarrs-plugin.json` too (up to 300 characters). Our check reads that file from your repo at the pinned commit, so a mistake there fails the pull request; fix it, move the tag and update `commit`.
+- **New version.** Push a new tag, then send it with [the form](https://holyarrs.com/add-ons/plugins/submit/), or open a pull request that changes `tag` and `commit` in your entry file. Update `whats_new` in `holyarrs-plugin.json` too (up to 300 characters). Our check reads that file from your repo at the pinned commit, so a mistake there fails the pull request; fix it, move the tag and update `commit`.
 - **Published versions never change.** A fix always gets a new tag.
 - **People update from the Plugins page.** Installing again takes the newest listed version.
 - **Needs a newer HolyArrs?** Raise `min_app_version`. Older HolyArrs then won't offer that version.
@@ -282,7 +284,7 @@ To pull your own plugin, open an issue or a pull request that moves its folder t
 | `key must match ^[a-z][a-z0-9_]{0,39}$` | Use a lowercase setting key that starts with a letter |
 | `a secret can't have a default` | Remove `default` from that setting |
 | `default is not one of its options` | Make the select's default one of `options` |
-| `links are not allowed in the plugin folder` | Replace symlinks with real files |
+| `links are not allowed` | Replace every symlink in the repo with a real file |
 | `go.mod: missing` | The folder must hold the Go program's `go.mod` |
 | `id '…' is not the entry's '…'` | Use the same `id` in both files |
 

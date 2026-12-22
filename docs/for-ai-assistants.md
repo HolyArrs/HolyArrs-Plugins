@@ -178,7 +178,7 @@ pip install "jsonschema==4.23.0"
 python .github/scripts/check.py plugins/community/active/<id>/listing.json --src /path/to/the/plugin/folder
 ```
 
-It applies the same strict limits as the publish workflow. The pull request check only tests the entry file, so `--src` must be run locally. Fix every line it prints and run it again until it says the files look right. Common messages:
+It checks the entry file and the plugin folder. The check on the pull request does the same, at the commit in the entry file. Fix every line it prints and run it again until it says the files look right. Common messages:
 
 | Message | Fix |
 |---|---|
@@ -210,6 +210,8 @@ It applies the same strict limits as the publish workflow. The pull request chec
 3. Show the person the entry file. **Only after they say yes**, fork https://github.com/HolyArrs/HolyArrs-Plugins and open **one** pull request there that adds only `plugins/community/active/<id>/listing.json`.
 4. Explain what happens next: our check tests the entry file, and we read the code at that exact commit. We start publishing after the merge: the publish workflow checks out the repo at that commit (the tag must still point there), builds all three CPU types, keeps a source archive, signs the list and puts it on api.holyarrs.com/addons/plugins. The author uploads nothing.
 5. A new version is a new pull request that changes `tag` and `commit`.
+
+The person can also send it without you, on https://holyarrs.com/add-ons/plugins/submit/. They sign in with GitHub, pick the repository and tag, run the check and press Submit. The form writes the entry file and opens the pull request from their account. It works for new versions too.
 
 ## 9. Done report
 

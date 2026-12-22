@@ -115,7 +115,7 @@ The signing key lives only in a separate job that never runs plugin code. How th
 <a id="make"></a>
 ## 🛠️ Contributing
 
-A plugin is one small Go program in your own public GitHub repo. To list it, fork this repo, add `plugins/community/active/<id>/listing.json` and open one pull request.
+A plugin is one small Go program in your own public GitHub repo. To list it, use [the form on holyarrs.com](https://holyarrs.com/add-ons/plugins/submit/), or fork this repo, add `plugins/community/active/<id>/listing.json` and open one pull request.
 
 Every plugin has a folder in `plugins/`: `plugins/official/` holds the plugins we make ourselves, with their code; `plugins/community/` lists everyone else's, whose code stays in their authors' own repos. Every plugin, ours included, goes through the same review and signing.
 
