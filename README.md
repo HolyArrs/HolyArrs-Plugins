@@ -39,8 +39,9 @@ Needs HolyArrs 1.4.7 or newer. Each plugin shows the version it needs.
 You don't need any plugins. HolyArrs works fully without them.
 
 1. Run HolyArrs 1.4.7 or newer on Linux, which includes the Docker image (amd64, arm64 or armv7). Windows and macOS installs can't run plugins.
-2. Open **Plugins** in the HolyArrs menu. Only the owner sees it.
-3. Read what the plugin does, which websites it calls, which folders it asks for and which HolyArrs permissions it needs, then press **Install**. Anything that can delete, change your media files, forward HolyArrs or act as a download client has a red warning.
+2. Open **Add-ons › Plugins** in the HolyArrs menu. Only the owner sees it.
+3. Press **Install** next to a plugin. Its window says what it does, and **Can access** lists the websites it calls, the folders it asks for and the HolyArrs permissions it needs. Anything that can delete, change your media files, forward HolyArrs or act as a download client is marked **Privacy** there.
+4. If that's fine with you, press **Install** in the window.
 
 Why you can trust them:
 
@@ -52,12 +53,12 @@ Why you can trust them:
 <details>
 <summary><b>Questions people ask</b></summary>
 
-- **How do I remove one?** Press Remove on the Plugins page. That deletes the plugin and its own data. Folders you approved for it are left alone.
+- **How do I remove one?** Open the plugin, press **⋯** (**More**) and pick **Remove**. That deletes the plugin and its own data. Folders you approved for it are left alone.
 - **What do I answer when it asks to approve websites, folders or permissions?** Approve only if the reason makes sense for what the plugin does. You can say no and remove it.
 - **What happens when an update asks for more?** The new version waits for your OK, and the one you have keeps running.
-- **A plugin wants more memory or CPU?** It starts at 512 MiB, 1 CPU, 256 processes and 1024 open files. An author can ask for more; you see it at install and can change it on the plugin's card.
-- **A plugin asks for a code?** Plugins that act for a person (request bots, list sync) show a code. Enter it in My account → Linked plugins, and the plugin can then act for you, within your own permissions and limits.
-- **The Plugins page says this system can't lock plugin files, or can't keep plugins to their websites?** Your system is missing the file lock or the network lock the sandbox needs. The card asks once, for all your plugins, whether they may run anyway. Choose Keep off unless you trust every plugin you install as much as HolyArrs itself. [What changes](docs/plugin-api.md#when-the-sandbox-is-weaker).
+- **A plugin wants more memory or CPU?** It starts at 512 MiB, 1 CPU, 256 processes and 1024 open files. An author can ask for more; you see it at install and can change it under **Choices** in the plugin's window.
+- **A plugin asks for a code?** Plugins that act for a person (request bots, list sync) show a code. Enter it under **Linked plugins** on your **Account** page, and the plugin can then act for you, within your own permissions and limits.
+- **The Plugins page says this system can't lock plugin files, or can't keep plugins to their websites?** Your system is missing the file lock or the network lock the sandbox needs. The card asks once, for all your plugins, whether they may run anyway. Choose **Keep off** (or **Keep these plugins off**) unless you trust every plugin you install as much as HolyArrs itself. [What changes](docs/plugin-api.md#when-the-sandbox-is-weaker).
 - **Will I know if a plugin gets blocked?** Yes. It stops, and the Plugins page shows it was turned off because it's on our blocklist.
 
 </details>
