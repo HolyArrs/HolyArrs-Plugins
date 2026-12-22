@@ -127,4 +127,12 @@ code, out = run(no_logo)
 assert code == 1 and "a logo is required" in out, out
 code, out = run({**no_logo, "icon_url": "https://example.com/logo.png"})
 assert code == 0, out
+# Every permission has a row in the guide, except these names that only stand for the ones under them.
+PARENTS = {"alerts.change", "alerts.send", "alerts.subscribe", "discover.change", "discover.read", "files.read",
+           "library.set", "system.change", "system.read", "system.run"}
+listed = json.loads((HERE.parent / "scopes.json").read_text(encoding="utf-8"))
+guide = (HERE.parents[1] / "docs/for-ai-assistants.md").read_text(encoding="utf-8")
+missing = [s for s in listed["scopes"] if f"| `{s}` |" not in guide and s not in PARENTS]
+assert not missing, f"docs/for-ai-assistants.md has no row for {missing}"
+assert set(listed["red"]) <= set(listed["scopes"]), "red names a permission that is not in scopes"
 print("check.py tests passed")

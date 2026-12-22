@@ -28,6 +28,16 @@ jobs:
         run: |
           python .github/scripts/check.py
           python .github/scripts/check_test.py
+      # A warning only: a new HolyArrs release must not stop anyone's pull request.
+      - name: Compare the permission list with the newest HolyArrs
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          trap 'echo "::warning::could not compare the permission list with the newest HolyArrs"' ERR
+          tag=$(gh api repos/HolyArrs/HolyArrs/releases/latest --jq .tag_name)
+          curl -fsSL --max-time 30 -o "$RUNNER_TEMP/plugin_scopes.json" "https://raw.githubusercontent.com/HolyArrs/HolyArrs/$tag/app/backend/internal/accounts/plugin_scopes.json"
+          python .github/scripts/scopes_drift.py "$RUNNER_TEMP/plugin_scopes.json"
       # The list page and the gallery are drawn on the published branch after each publish; only their tests run here.
       - name: Test the list page and gallery tools
         run: |
