@@ -1,0 +1,12 @@
+{
+  "id": "transmission",
+  "name": "Transmission",
+  "description": "Serve your Transmission Downloaders from a plugin instead of the code built into HolyArrs.",
+  "authors": ["baptiste-gislot"],
+  "repo": "https://github.com/HolyArrs/HolyArrs-Plugins",
+  "path": "plugins/official/active/transmission",
+  "tag": "transmission-v1.0.0",
+  "commit": "700f1e93cf92e72e7d65bd851901920ec4cb47be",
+  "icon_url": "https://raw.githubusercontent.com/HolyArrs/HolyArrs-Plugins/700f1e93cf92e72e7d65bd851901920ec4cb47be/plugins/official/active/transmission/icon.svg",
+  "min_app_version": "1.4.15"
+}
