@@ -1,0 +1,27 @@
+{
+  "id": "transmission",
+  "name": "Transmission",
+  "version": "1.0.0",
+  "author": "HolyArrs",
+  "description": "Serve your Transmission Downloaders from a plugin instead of the code built into HolyArrs.",
+  "long_description": "Talks to Transmission 4 or newer for the Transmission Downloaders you point at it, in place of the code built into HolyArrs. Your Downloaders keep their address, sign-in, categories and downloads; HolyArrs hands the plugin each one's address and password with every job, and the plugin uses them only to reach that Transmission. Add your Transmission's host and port on the Plugins page so the plugin can reach it. For now this needs the downloader_plugins switch, which is off by default.",
+  "how_it_works": [
+    "Install the plugin and add your Transmission's host and port under its hosts, such as transmission:9091.",
+    "Set the Downloader's plugin to transmission. Clear it to go back to the built-in code.",
+    "Test the Downloader. Grabs, the queue and removal then go through the plugin."
+  ],
+  "whats_new": "First release.",
+  "category": "Downloads",
+  "developers": ["baptiste-gislot"],
+  "licence": "AGPL-3.0",
+  "repo": "https://github.com/HolyArrs/HolyArrs-Plugins",
+  "support_email": "support@holyarrs.com",
+  "support_url": "https://github.com/HolyArrs/HolyArrs/issues",
+  "icon_file": "icon.svg",
+  "access": {
+    "hosts": [],
+    "folders": [],
+    "actions": ["sources.downloader"]
+  },
+  "min_app_version": "1.4.15"
+}
