@@ -81,8 +81,8 @@
   },
   "authors": ["mandopatriot"],
   "repo": "https://github.com/mandopatriot/whisper-subtitles",
-  "tag": "2.1.3",
-  "commit": "db7ee381b3bb8dc0f6373428cf239b8197615dbb",
-  "icon_url": "https://raw.githubusercontent.com/mandopatriot/whisper-subtitles/db7ee381b3bb8dc0f6373428cf239b8197615dbb/icon.svg",
+  "tag": "2.1.4",
+  "commit": "5abd3090eea3219ee5bdbe60b72f0dfba2038795",
+  "icon_url": "https://raw.githubusercontent.com/mandopatriot/whisper-subtitles/5abd3090eea3219ee5bdbe60b72f0dfba2038795/icon.svg",
   "min_app_version": "1.3.23"
 }
