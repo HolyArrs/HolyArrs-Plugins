@@ -83,8 +83,8 @@
     "futureaeons"
   ],
   "repo": "https://github.com/futureaeons/holyarrs-music-checks",
-  "tag": "0.17.0",
-  "commit": "41bd3414a97d5a61d78f28349a6720412fd5e77b",
-  "icon_url": "https://raw.githubusercontent.com/futureaeons/holyarrs-music-checks/41bd3414a97d5a61d78f28349a6720412fd5e77b/icon.svg",
+  "tag": "0.18.4",
+  "commit": "8bd4299f30257f48b2237aad68393e15b816ce55",
+  "icon_url": "https://raw.githubusercontent.com/futureaeons/holyarrs-music-checks/8bd4299f30257f48b2237aad68393e15b816ce55/icon.svg",
   "min_app_version": "1.3.18"
 }
