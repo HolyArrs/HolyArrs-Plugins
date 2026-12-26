@@ -101,6 +101,7 @@ func job(id, op string, d *downloader, fields map[string]any) hookJob {
 // plugin sends lands in a HolyArrs field.
 type holyarrsJob struct {
 	ID, Name, Category, SavePath string
+	Tags                         []string
 	Size                         int64
 	Progress                     float64
 	Speed, UpSpeed               int64
@@ -272,5 +273,37 @@ func TestHookListsEveryTorrent(t *testing.T) {
 	}
 	if _, ok := seen[bare]; !ok || len(all) != 3 || seen[mine] != "holyarrs" || seen[other] != "other-app" || seen[bare] != "" {
 		t.Fatalf("list_all = %+v", all)
+	}
+}
+
+// HolyArrs never gives up on a stalled torrent labelled holyarrs-keep, and
+// reads that from Tags, so every answer with torrents must carry the other labels.
+func TestHookSendsTheOtherLabelsAsTags(t *testing.T) {
+	f, base := newFake(t, true)
+	f.items[hash] = map[string]any{"hash_string": hash, "name": "Kept", "labels": []string{"holyarrs", "holyarrs-keep"}, "download_dir": "/downloads", "status": 6}
+	d := &downloader{ID: 3, URL: base, Username: user, Secret: password, Category: "holyarrs"}
+	got := run(t, &Hook{}, job("1", "list", d, map[string]any{"category": "holyarrs"}), job("2", "list_all", d, nil), job("3", "get", d, map[string]any{"id": hash}))
+	var list, all []holyarrsJob
+	var one holyarrsJob
+	_ = json.Unmarshal(got["1"]["data"], &list)
+	_ = json.Unmarshal(got["2"]["data"], &all)
+	_ = json.Unmarshal(got["3"]["data"], &one)
+	for _, j := range append(append(list, all...), one) {
+		if j.Category != "holyarrs" || len(j.Tags) != 1 || j.Tags[0] != "holyarrs-keep" {
+			t.Fatalf("job = %+v", j)
+		}
+	}
+	if len(list) != 1 || len(all) != 1 {
+		t.Fatalf("list %+v list_all %+v", list, all)
+	}
+}
+
+func TestHookSetsTheSeedGoal(t *testing.T) {
+	f, base := newFake(t, true)
+	f.items[hash] = map[string]any{"hash_string": hash, "labels": []string{"holyarrs"}}
+	d := &downloader{ID: 3, URL: base, Username: user, Secret: password, Category: "holyarrs"}
+	got := run(t, &Hook{}, job("1", "seed_goal", d, map[string]any{"id": hash, "ratio": 2, "minutes": 60}))
+	if got["1"]["error"] != nil || len(f.goals) != 1 || f.goals[0]["seed_ratio_limit"] != 2.0 || f.goals[0]["seed_idle_limit"] != 60.0 {
+		t.Fatalf("error %s goals %v", got["1"]["error"], f.goals)
 	}
 }

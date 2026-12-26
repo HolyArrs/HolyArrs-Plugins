@@ -48,6 +48,8 @@ type payload struct {
 	ReconcileOnly bool        `json:"reconcile_only"`
 	ID            string      `json:"id"`
 	DeleteFiles   bool        `json:"delete_files"`
+	Ratio         *float64    `json:"ratio"`
+	Minutes       *int        `json:"minutes"`
 }
 
 // Hook answers HolyArrs's downloader jobs. One Hook serves every Downloader
@@ -130,6 +132,8 @@ func (h *Hook) Handle(ctx context.Context, op string, raw json.RawMessage) (any,
 		return tr.Get(ctx, p.ID)
 	case "remove":
 		return nil, tr.Remove(ctx, p.ID, p.DeleteFiles)
+	case "seed_goal":
+		return nil, tr.SetSeedGoal(ctx, p.ID, p.Ratio, p.Minutes)
 	case "pause":
 		return nil, tr.Pause(ctx, p.ID)
 	case "resume":

@@ -3,7 +3,9 @@ package main
 import (
 	"bytes"
 	"context"
+	"encoding/base32"
 	"encoding/base64"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -69,6 +71,8 @@ type Job struct {
 	ID       string
 	Name     string
 	Category string
+	// Tags are the torrent's other labels. HolyArrs reads its keep label here.
+	Tags     []string `json:",omitempty"`
 	SavePath string
 	Size     int64
 	Progress float64
@@ -100,6 +104,7 @@ var transmissionNames = map[string]string{
 	"totalSize": "total_size", "sizeWhenDone": "size_when_done", "percentDone": "percent_done", "leftUntilDone": "left_until_done",
 	"metadataPercentComplete": "metadata_percent_complete", "rateDownload": "rate_download", "rateUpload": "rate_upload", "peersSendingToUs": "peers_sending_to_us", "peersGettingFromUs": "peers_getting_from_us", "bytesCompleted": "bytes_completed",
 	"isFinished": "is_finished", "errorString": "error_string", "recheckProgress": "recheck_progress",
+	"seedRatioLimit": "seed_ratio_limit", "seedRatioMode": "seed_ratio_mode", "seedIdleLimit": "seed_idle_limit", "seedIdleMode": "seed_idle_mode",
 	"torrent-added": "torrent_added", "torrent-duplicate": "torrent_duplicate", "delete-local-data": "delete_local_data",
 }
 
@@ -288,7 +293,7 @@ func (tr *Transmission) Add(ctx context.Context, r AddRequest) (string, error) {
 		if err != nil || u.Scheme != "magnet" {
 			return "", errors.New("invalid torrent address")
 		}
-		if id == "" || !strings.Contains(strings.ToLower(u.Query().Get("xt")), id) {
+		if id == "" || !magnetHas(u, id) {
 			return "", errors.New("the magnet needs its matching info hash")
 		}
 		a["filename"] = r.Magnet
@@ -373,6 +378,43 @@ func (tr *Transmission) Resume(ctx context.Context, id string) error {
 		return err
 	}
 	return tr.call(ctx, "torrent-start", map[string]any{"ids": []string{id}}, nil)
+}
+
+// SetSeedGoal sets one torrent's own ratio and idle limits (mode 1 overrides
+// the global ones). Transmission has no seed-time limit, so the seed time
+// becomes its idle limit, as HolyArrs's own code does.
+func (tr *Transmission) SetSeedGoal(ctx context.Context, id string, ratio *float64, minutes *int) error {
+	id, err := tr.owned(ctx, id)
+	if err != nil {
+		return err
+	}
+	args := map[string]any{"ids": []string{id}}
+	if ratio != nil {
+		args["seedRatioLimit"], args["seedRatioMode"] = *ratio, 1
+	}
+	if minutes != nil {
+		args["seedIdleLimit"], args["seedIdleMode"] = *minutes, 1
+	}
+	if len(args) == 1 {
+		return nil
+	}
+	return tr.call(ctx, "torrent-set", args, nil)
+}
+
+// magnetHas says the magnet names the torrent id, in hex or in base32.
+func magnetHas(u *url.URL, id string) bool {
+	for _, xt := range u.Query()["xt"] {
+		xt = strings.ToLower(xt)
+		if strings.Contains(xt, id) {
+			return true
+		}
+		if v, ok := strings.CutPrefix(xt, "urn:btih:"); ok && len(v) == 32 {
+			if b, err := base32.StdEncoding.DecodeString(strings.ToUpper(v)); err == nil && hex.EncodeToString(b) == id {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 // owned checks id is one info hash in the Downloader's category, so a
@@ -595,6 +637,11 @@ func (t torrent) job(category string) Job {
 		state = StateFinished
 	}
 	j := Job{ID: strings.ToLower(t.Hash), Name: t.Name, Category: category, SavePath: t.Dir, Size: max(0, t.Size), Progress: max(0, min(1, t.Progress)), Speed: max(0, t.Rate), UpSpeed: max(0, t.UpRate), Seeds: max(0, t.SeedsNow), Peers: max(0, t.PeersNow), ETA: max(0, t.ETA), State: state, Detail: strconv.Itoa(t.Status)}
+	for _, l := range t.Labels {
+		if l != "" && !sameCategory(l, category) {
+			j.Tags = append(j.Tags, l)
+		}
+	}
 	if t.Error != 0 {
 		j.Detail = fmt.Sprintf("%d; error %d", t.Status, t.Error)
 		if detail := strings.Join(strings.Fields(t.ErrorString), " "); detail != "" {

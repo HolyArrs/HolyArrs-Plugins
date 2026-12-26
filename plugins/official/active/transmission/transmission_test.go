@@ -2,6 +2,8 @@ package main
 
 import (
 	"context"
+	"encoding/base32"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"io"
@@ -40,6 +42,7 @@ type fakeTransmission struct {
 	addLabel         string
 	lastAdd          map[string]any
 	stopped, started []string
+	goals            []map[string]any
 }
 
 func (f *fakeTransmission) ServeHTTP(w http.ResponseWriter, r *http.Request) {
@@ -159,6 +162,9 @@ func (f *fakeTransmission) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			delete(f.items, id)
 		}
 		f.deleteFiles, _ = a[key("delete_local_data", "delete-local-data")].(bool)
+		answer(map[string]any{})
+	case "torrent_set":
+		f.goals = append(f.goals, a)
 		answer(map[string]any{})
 	case "torrent_stop":
 		f.stopped = append(f.stopped, ids()...)
@@ -426,7 +432,7 @@ func TestTransmissionCompletionAndLabels(t *testing.T) {
 			item[f.key("recheck_progress")] = tc.recheck
 			f.mu.Unlock()
 			j, err := e.Get(context.Background(), id)
-			if err != nil || j.State != tc.want || j.Category != "holyarrs" {
+			if err != nil || j.State != tc.want || j.Category != "holyarrs" || !slices.Equal(j.Tags, []string{"other"}) {
 				t.Fatalf("%+v: got %+v %v", tc, j, err)
 			}
 		}
@@ -670,5 +676,68 @@ func TestErrorTextsHolyArrsReads(t *testing.T) {
 	}
 	if got := errors.Join(ErrUncertain, errors.New("x")).Error(); !strings.HasPrefix(got, ErrUncertain.Error()) {
 		t.Errorf("an unknown outcome must start with its text: %q", got)
+	}
+}
+
+// A Source's seed goal becomes the torrent's own limits, never another
+// torrent's.
+func TestTransmissionSetSeedGoal(t *testing.T) {
+	for _, modern := range []bool{false, true} {
+		f, base := newFake(t, modern)
+		tr := NewTransmission(base, user, password, "holyarrs", nil)
+		ctx := context.Background()
+		if _, err := tr.Add(ctx, owned()); err != nil {
+			t.Fatal(err)
+		}
+		ratio, minutes := 1.5, 90
+		if err := tr.SetSeedGoal(ctx, strings.ToUpper(hash), &ratio, &minutes); err != nil {
+			t.Fatal(err)
+		}
+		if err := tr.SetSeedGoal(ctx, hash, &ratio, nil); err != nil {
+			t.Fatal(err)
+		}
+		if err := tr.SetSeedGoal(ctx, hash, nil, nil); err != nil {
+			t.Fatal(err)
+		}
+		name := func(modernName, old string) string {
+			if modern {
+				return modernName
+			}
+			return old
+		}
+		rl, rm := name("seed_ratio_limit", "seedRatioLimit"), name("seed_ratio_mode", "seedRatioMode")
+		il, im := name("seed_idle_limit", "seedIdleLimit"), name("seed_idle_mode", "seedIdleMode")
+		f.mu.Lock()
+		if len(f.goals) != 2 || f.goals[0][rl] != 1.5 || f.goals[0][rm] != 1.0 || f.goals[0][il] != 90.0 || f.goals[0][im] != 1.0 ||
+			f.goals[1][rl] != 1.5 || f.goals[1][il] != nil || f.goals[1][im] != nil {
+			t.Fatalf("modern %v: goals %v", modern, f.goals)
+		}
+		f.items[hash]["labels"] = []string{"personal"}
+		f.mu.Unlock()
+		if err := tr.SetSeedGoal(ctx, hash, &ratio, nil); !errors.Is(err, errForeign) {
+			t.Fatalf("another category's torrent: %v", err)
+		}
+		if err := tr.SetSeedGoal(ctx, "all", &ratio, nil); !errors.Is(err, errBadHash) {
+			t.Fatalf("a selector for every torrent: %v", err)
+		}
+	}
+}
+
+// HolyArrs sends the hash in hex, and a site may write it in base32.
+func TestTransmissionTakesABase32Magnet(t *testing.T) {
+	raw, err := hex.DecodeString(hash)
+	if err != nil {
+		t.Fatal(err)
+	}
+	f, base := newFake(t, true)
+	r := owned()
+	r.Magnet = "magnet:?xt=urn:btih:" + strings.ToLower(base32.StdEncoding.EncodeToString(raw))
+	id, err := NewTransmission(base, user, password, "holyarrs", nil).Add(context.Background(), r)
+	if err != nil || id != hash || f.lastAdd["filename"] != r.Magnet {
+		t.Fatalf("id %q err %v sent %v", id, err, f.lastAdd)
+	}
+	r.InfoHash = strings.Repeat("b", 40)
+	if _, err := NewTransmission(base, user, password, "holyarrs", nil).Add(context.Background(), r); err == nil {
+		t.Fatal("a magnet for another torrent was taken")
 	}
 }
