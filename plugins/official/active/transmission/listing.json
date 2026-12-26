@@ -6,7 +6,7 @@
   "repo": "https://github.com/HolyArrs/HolyArrs-Plugins",
   "path": "plugins/official/active/transmission",
   "tag": "transmission-v1.0.0",
-  "commit": "700f1e93cf92e72e7d65bd851901920ec4cb47be",
-  "icon_url": "https://raw.githubusercontent.com/HolyArrs/HolyArrs-Plugins/700f1e93cf92e72e7d65bd851901920ec4cb47be/plugins/official/active/transmission/icon.svg",
+  "commit": "be36da8e6318ef6d4fa8b4171d2804c2e1063882",
+  "icon_url": "https://raw.githubusercontent.com/HolyArrs/HolyArrs-Plugins/be36da8e6318ef6d4fa8b4171d2804c2e1063882/plugins/official/active/transmission/icon.svg",
   "min_app_version": "1.4.15"
 }
