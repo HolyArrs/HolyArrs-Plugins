@@ -83,8 +83,8 @@
     "philliml74"
   ],
   "repo": "https://github.com/philliml74/ha-sync",
-  "tag": "v0.4.7",
-  "commit": "26c6daebfb83be4faaa208f3987b44879cc36c07",
-  "icon_url": "https://raw.githubusercontent.com/philliml74/ha-sync/26c6daebfb83be4faaa208f3987b44879cc36c07/icon.png",
+  "tag": "v0.4.8",
+  "commit": "e7e6491a068cd90bf0903ec771c1615f01324a3b",
+  "icon_url": "https://raw.githubusercontent.com/philliml74/ha-sync/e7e6491a068cd90bf0903ec771c1615f01324a3b/icon.png",
   "min_app_version": "1.3.27"
 }
