@@ -124,6 +124,8 @@ func (h *Hook) Handle(ctx context.Context, op string, raw json.RawMessage) (any,
 		return map[string]string{"id": id}, nil
 	case "list":
 		return tr.List(ctx, p.Category)
+	case "list_all":
+		return tr.ListAll(ctx)
 	case "get":
 		return tr.Get(ctx, p.ID)
 	case "remove":

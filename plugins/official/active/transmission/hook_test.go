@@ -245,3 +245,32 @@ func TestScrubHidesTheSecret(t *testing.T) {
 		t.Fatal(got)
 	}
 }
+
+// HolyArrs asks for every torrent before it deletes files, so another app's
+// torrent on the same files, or one with no label, must be in the answer.
+func TestHookListsEveryTorrent(t *testing.T) {
+	f, base := newFake(t, true)
+	mine, other, bare := strings.Repeat("a", 40), strings.Repeat("b", 40), strings.Repeat("c", 40)
+	for id, labels := range map[string][]string{mine: {"holyarrs"}, other: {"other-app"}, bare: {}} {
+		f.items[id] = map[string]any{"hash_string": id, "name": "Same files", "labels": labels, "download_dir": "/downloads", "status": 6}
+	}
+	d := &downloader{ID: 3, URL: base, Username: user, Secret: password, Category: "holyarrs"}
+	got := run(t, &Hook{}, job("1", "list_all", d, nil), job("2", "list", d, map[string]any{"category": "holyarrs"}))
+	var all, own []holyarrsJob
+	if err := json.Unmarshal(got["1"]["data"], &all); err != nil {
+		t.Fatalf("list_all: %s %v", got["1"]["error"], err)
+	}
+	if err := json.Unmarshal(got["2"]["data"], &own); err != nil || len(own) != 1 || own[0].ID != mine {
+		t.Fatalf("list = %+v %v", own, err)
+	}
+	seen := map[string]string{}
+	for _, j := range all {
+		if j.Name != "Same files" || j.SavePath != "/downloads" {
+			t.Fatalf("no telling where its files are: %+v", j)
+		}
+		seen[j.ID] = j.Category
+	}
+	if _, ok := seen[bare]; !ok || len(all) != 3 || seen[mine] != "holyarrs" || seen[other] != "other-app" || seen[bare] != "" {
+		t.Fatalf("list_all = %+v", all)
+	}
+}

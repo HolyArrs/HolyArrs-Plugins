@@ -193,6 +193,24 @@ func (tr *Transmission) List(ctx context.Context, category string) ([]Job, error
 	return out, nil
 }
 
+// ListAll is every torrent, whatever its labels, so HolyArrs sees one that
+// shares the files before it deletes them.
+func (tr *Transmission) ListAll(ctx context.Context) ([]Job, error) {
+	ts, err := tr.torrents(ctx, "", false)
+	if err != nil {
+		return nil, err
+	}
+	out := make([]Job, 0, len(ts))
+	for _, t := range ts {
+		label := ""
+		if len(t.Labels) > 0 {
+			label = t.Labels[0]
+		}
+		out = append(out, t.job(label))
+	}
+	return out, nil
+}
+
 // Get is the torrent with the given info hash, in any category HolyArrs
 // follows on the Downloader.
 func (tr *Transmission) Get(ctx context.Context, id string) (Job, error) {
