@@ -4,8 +4,8 @@
   "description": "Better posters and backgrounds for your movies and shows, with quality and rating badges, kept up to date in HolyArrs, Plex, Emby and Jellyfin.",
   "authors": ["ArChAnG3LsFuRy"],
   "repo": "https://github.com/ArChAnG3LsFuRy/postarr-holyarrs",
-  "tag": "1.0.1",
-  "commit": "d8b37913f17918f8034c640956685621b28ae037",
-  "icon_url": "https://raw.githubusercontent.com/ArChAnG3LsFuRy/postarr-holyarrs/d8b37913f17918f8034c640956685621b28ae037/icon.svg",
+  "tag": "1.0.2",
+  "commit": "fb1a17234d399843d3f35619e9025a3af99f3798",
+  "icon_url": "https://raw.githubusercontent.com/ArChAnG3LsFuRy/postarr-holyarrs/fb1a17234d399843d3f35619e9025a3af99f3798/icon.svg",
   "min_app_version": "1.3.32"
 }
