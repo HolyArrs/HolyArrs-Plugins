@@ -29,7 +29,7 @@ Every plugin has a folder in `plugins/`: `plugins/official/` for the plugins we 
 | | You write | The publish workflow adds |
 |---|---|---|
 | Version | The tag in your entry file, like `1.0.0` | The published version, the tag without a leading `v` |
-| Files | Source only | Builds for linux amd64, arm64 and armv7, a source archive, fingerprints (`sha256`) |
+| Files | Source only, plus FFmpeg or another [compiled program](making-plugins.md#compiled-programs) we allow | Builds for linux amd64, arm64 and armv7, a source archive, fingerprints (`sha256`) |
 | Details | All fields in `holyarrs-plugin.json` | `platforms`, `size`, `sha256`, and your logo copied to api.holyarrs.com/addons/plugins |
 | Trust | Nothing | Your version in the signed list for each CPU type |
 
@@ -59,7 +59,7 @@ Install, start, settings, crashes, updates and blocks are covered step by step i
 | ⚙️ Settings | Read up to 100 settings as `HOLYARRS_PLUGIN_SETTING_<KEY>`. | Read other plugins' settings or HolyArrs's own. |
 | 🧬 Processes | Start helper processes inside its own limits. | Gain more rights, signal processes outside itself (on newer kernels), or outlive a stop. |
 | 📤 Output | Write to stdout and stderr. Both land in the HolyArrs log under the plugin's id. Show its own pages in HolyArrs, once you approve `pages.add`. | Use your HolyArrs sign-in from those pages. They run in a closed-off frame. |
-| 📦 Code | Run the Go program we built from your source. | Download and run other code at run time, or ship prebuilt programs. |
+| 📦 Code | Run the Go program we built from your source, and FFmpeg or another compiled program we allow. Its page names it. | Download code at run time, or carry any other compiled program. |
 
 These rules hold when the host has every sandbox feature. On older kernels some locks can be missing; [what changes then](plugin-api.md#when-the-sandbox-is-weaker). The exact variables and limits are in the [plugin reference](plugin-api.md#the-sandbox).
 

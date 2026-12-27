@@ -198,6 +198,7 @@ It checks the entry file and the plugin folder. The check on the pull request do
 
 - Hidden telemetry, tracking or ads.
 - Downloading and running code or programs at run time.
+- Compiled programs or libraries, in the repo or through a Go module. FFmpeg is allowed, and so is what the maintainer agreed to in an issue first. Both have [rules](making-plugins.md#compiled-programs).
 - Writing outside the data folder, or trying to get around the sandbox.
 - Network calls to hosts that are not in `access.hosts`, or without a reason the owner can see.
 - Keys, tokens or passwords in the repo.

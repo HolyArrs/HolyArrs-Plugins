@@ -28,7 +28,7 @@ icon.svg              (your logo, .svg or .png, required)
 LICENSE               (at the repo root is fine)
 ```
 
-No links (symlinks) anywhere in the repo, not even outside the plugin folder, and no special files. No prebuilt programs.
+No links (symlinks) anywhere in the repo, not even outside the plugin folder, and no special files. No compiled programs or libraries either, except FFmpeg and what we agreed on first: see [Compiled programs](#compiled-programs).
 
 ### The program
 
@@ -71,6 +71,16 @@ func main() {
 	}
 }
 ```
+
+### Compiled programs
+
+A plugin may carry FFmpeg. Any other compiled program or library needs our OK first: open an issue before the pull request. It makes no difference whether it sits in your repo or comes in through a Go module. For all of them, FFmpeg included:
+
+- A public workflow builds it from pinned versions, and the file has a [build attestation](https://docs.github.com/en/actions/concepts/security/artifact-attestations). Unchanged packages from a Linux distribution are fine too.
+- `SOURCES.md` in your repo lists every file, and any ready-made build image, with its exact source, licence and SHA-256. The licence texts are next to it.
+- Your `long_description` says what you carry and links that `SOURCES.md` at the version you use.
+- Everyone may share it freely, and nothing in it breaks copy protection.
+- You update it when a security problem in it is fixed. If that doesn't happen, we stop offering the plugin.
 
 ### holyarrs-plugin.json, in full
 
@@ -247,8 +257,8 @@ Fix every line it prints until it passes.
 One plugin per pull request. We read your code at that exact commit and check:
 
 - every website the code calls is in `access.hosts`
-- nothing downloads or runs other code at run time
-- no hidden tracking, keys or prebuilt programs
+- nothing downloads code at run time, or runs anything but your program and the [compiled programs](#compiled-programs) we allow
+- no hidden tracking or keys
 - the repo has a licence
 
 We start publishing after the merge. Our publish workflow checks out your repo at that commit (the tag must still point there), builds all three CPU types, keeps a source archive, signs the list and uploads it to api.holyarrs.com/addons/plugins. It then writes the record of the live lists, the plugin list page and the README pictures to the [`published` branch](https://github.com/HolyArrs/HolyArrs-Plugins/tree/published). No workflow ever commits to `main`; it only changes through pull requests.

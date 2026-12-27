@@ -45,7 +45,7 @@ You don't need any plugins. HolyArrs works fully without them.
 
 Why you can trust them:
 
-- We build every plugin ourselves from its public source code, after we've read that code.
+- We build every plugin ourselves from its public source code, after we've read that code. If a plugin carries a ready-made program such as FFmpeg, its page says so.
 - Your HolyArrs checks our signature before it installs anything, and checks every 6 hours for versions we've blocked and switches them off.
 - A plugin can only reach the websites it lists, the folders you approve and the HolyArrs permissions you approve, from 80+ in 8 groups. It can't see your other files or the HolyArrs database.
 - Some parts are closed to every plugin: the plugin system, accounts and sign-in, passwords and connection secrets, and server settings and controls. [The full list](https://docs.holyarrs.com/run/plugin-permissions/).
