@@ -1,0 +1,11 @@
+{
+  "id": "media-toolbox",
+  "name": "Media Toolbox",
+  "description": "Transcode video, tidy audio and subtitles.",
+  "authors": ["roormonger"],
+  "repo": "https://github.com/roormonger/holyarrs-Media-Toolbox",
+  "tag": "0.13.1",
+  "commit": "29efde6faa366d88819d3d4811e04e23a0610f09",
+  "icon_url": "https://raw.githubusercontent.com/roormonger/holyarrs-Media-Toolbox/29efde6faa366d88819d3d4811e04e23a0610f09/icon.png",
+  "min_app_version": "1.4.2"
+}
