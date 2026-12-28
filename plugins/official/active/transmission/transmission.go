@@ -10,6 +10,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"math"
 	"net/http"
 	"net/url"
 	"regexp"
@@ -382,7 +383,8 @@ func (tr *Transmission) Resume(ctx context.Context, id string) error {
 
 // SetSeedGoal sets one torrent's own ratio and idle limits (mode 1 overrides
 // the global ones). Transmission has no seed-time limit, so the seed time
-// becomes its idle limit, as HolyArrs's own code does.
+// becomes its idle limit, as HolyArrs's own code does. It keeps the limit in 16
+// bits, so a longer time turns the idle limit off (mode 2).
 func (tr *Transmission) SetSeedGoal(ctx context.Context, id string, ratio *float64, minutes *int) error {
 	id, err := tr.owned(ctx, id)
 	if err != nil {
@@ -392,7 +394,9 @@ func (tr *Transmission) SetSeedGoal(ctx context.Context, id string, ratio *float
 	if ratio != nil {
 		args["seedRatioLimit"], args["seedRatioMode"] = *ratio, 1
 	}
-	if minutes != nil {
+	if minutes != nil && *minutes > math.MaxUint16 {
+		args["seedIdleMode"] = 2
+	} else if minutes != nil {
 		args["seedIdleLimit"], args["seedIdleMode"] = *minutes, 1
 	}
 	if len(args) == 1 {

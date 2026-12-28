@@ -712,6 +712,18 @@ func TestTransmissionSetSeedGoal(t *testing.T) {
 			f.goals[1][rl] != 1.5 || f.goals[1][il] != nil || f.goals[1][im] != nil {
 			t.Fatalf("modern %v: goals %v", modern, f.goals)
 		}
+		f.goals = nil
+		f.mu.Unlock()
+		// Transmission keeps minutes in 16 bits: a longer time is no limit.
+		for _, minutes := range []int{65535, 65536} {
+			if err := tr.SetSeedGoal(ctx, hash, nil, &minutes); err != nil {
+				t.Fatal(err)
+			}
+		}
+		f.mu.Lock()
+		if len(f.goals) != 2 || f.goals[0][il] != 65535.0 || f.goals[0][im] != 1.0 || f.goals[1][il] != nil || f.goals[1][im] != 2.0 {
+			t.Fatalf("modern %v: long goals %v", modern, f.goals)
+		}
 		f.items[hash]["labels"] = []string{"personal"}
 		f.mu.Unlock()
 		if err := tr.SetSeedGoal(ctx, hash, &ratio, nil); !errors.Is(err, errForeign) {
