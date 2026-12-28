@@ -4,12 +4,13 @@
     "sha256": "1ac183fa2032448f08fcd641d9527dbc3fe69c1b45ed2541fc2203d89c66f019"
   },
   "plugins-linux-arm-v7.json": {
-    "counter": 46,
+    "counter": 47,
     "ids": [
       "archive",
       "discord",
       "fidelity",
       "ha-sync",
+      "hymnarr",
       "jemplex",
       "language-checker",
       "music-checks",
@@ -19,15 +20,16 @@
       "tailscale",
       "whisper-subtitles"
     ],
-    "sha256": "ff108ed3dd8ea6ac1bacf8920cee6362cf78a7903a67e3cdc5f61f00dd3ac188"
+    "sha256": "923a6373032a80e8131745bcae2cf872640af358152afb86bcf81f694aaba389"
   },
   "plugins-linux-arm64.json": {
-    "counter": 46,
+    "counter": 47,
     "ids": [
       "archive",
       "discord",
       "fidelity",
       "ha-sync",
+      "hymnarr",
       "jemplex",
       "language-checker",
       "music-checks",
@@ -37,15 +39,16 @@
       "tailscale",
       "whisper-subtitles"
     ],
-    "sha256": "379b2db57902c5093db180e2e385b99feb89b74a532d737693b7055381a8233f"
+    "sha256": "6509737e160166b7b76cae9b492d60b65b1bc8998d0035385b7ba8f5ad56457f"
   },
   "plugins.json": {
-    "counter": 46,
+    "counter": 47,
     "ids": [
       "archive",
       "discord",
       "fidelity",
       "ha-sync",
+      "hymnarr",
       "jemplex",
       "language-checker",
       "music-checks",
@@ -55,6 +58,6 @@
       "tailscale",
       "whisper-subtitles"
     ],
-    "sha256": "f5d8d9c063cef74b7eeb61e66b9f76d19af25c010793e56a55a8eccc7ba6a4c6"
+    "sha256": "6f04c63878b410b5e236489e85abaaacb7850d9f628cf63e4bce0c6941d2b59d"
   }
 }
