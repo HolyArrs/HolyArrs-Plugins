@@ -4,7 +4,7 @@
     "sha256": "1ac183fa2032448f08fcd641d9527dbc3fe69c1b45ed2541fc2203d89c66f019"
   },
   "plugins-linux-arm-v7.json": {
-    "counter": 48,
+    "counter": 49,
     "ids": [
       "archive",
       "discord",
@@ -13,6 +13,7 @@
       "hymnarr",
       "jemplex",
       "language-checker",
+      "media-toolbox",
       "music-checks",
       "navidrome",
       "postarr",
@@ -20,10 +21,10 @@
       "tailscale",
       "whisper-subtitles"
     ],
-    "sha256": "91b8a7a946c1ef21036a3f6d537382f5746374114a680029f775f48f24632992"
+    "sha256": "36af295a6dc6273e741bcedc47d482e663e355a4d5543125c3995bfa189ff34b"
   },
   "plugins-linux-arm64.json": {
-    "counter": 48,
+    "counter": 49,
     "ids": [
       "archive",
       "discord",
@@ -32,6 +33,7 @@
       "hymnarr",
       "jemplex",
       "language-checker",
+      "media-toolbox",
       "music-checks",
       "navidrome",
       "postarr",
@@ -39,10 +41,10 @@
       "tailscale",
       "whisper-subtitles"
     ],
-    "sha256": "8d0147c33209d37cba7a424a5613d4fc9701a3b3524f8b8f50607eb31aeaf2db"
+    "sha256": "8ed80709dc3c2c6df944a057da55967f15a08f8203325775dd1d743d6e45cca7"
   },
   "plugins.json": {
-    "counter": 48,
+    "counter": 49,
     "ids": [
       "archive",
       "discord",
@@ -51,6 +53,7 @@
       "hymnarr",
       "jemplex",
       "language-checker",
+      "media-toolbox",
       "music-checks",
       "navidrome",
       "postarr",
@@ -58,6 +61,6 @@
       "tailscale",
       "whisper-subtitles"
     ],
-    "sha256": "1e2aef4a7d34a3be13085eaed727a5faaebcfae7486cea90fa456357683d7339"
+    "sha256": "8f9c163c52b872768e1c317a4831317af8c27e802c9ce89322bdee65e45899a2"
   }
 }
