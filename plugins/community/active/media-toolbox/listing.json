@@ -4,8 +4,8 @@
   "description": "Transcode video, tidy audio and subtitles.",
   "authors": ["roormonger"],
   "repo": "https://github.com/roormonger/holyarrs-Media-Toolbox",
-  "tag": "0.13.2",
-  "commit": "d40bf4cf7d39ce13fa89cbcfcafeb74306ef20bb",
-  "icon_url": "https://raw.githubusercontent.com/roormonger/holyarrs-Media-Toolbox/d40bf4cf7d39ce13fa89cbcfcafeb74306ef20bb/icon.png",
+  "tag": "0.13.3",
+  "commit": "1192a53e74b8216f0267a1c5029cab13bbf76774",
+  "icon_url": "https://raw.githubusercontent.com/roormonger/holyarrs-Media-Toolbox/1192a53e74b8216f0267a1c5029cab13bbf76774/icon.png",
   "min_app_version": "1.4.2"
 }
