@@ -1,0 +1,11 @@
+{
+  "id": "taste",
+  "name": "Holy Taste",
+  "description": "Learns what you love, and finds you more of it.",
+  "authors": ["grandfso"],
+  "repo": "https://github.com/grandfso/holy-taste",
+  "tag": "1.0.0",
+  "commit": "a13b26f5ff63f9c9b92b42006323de2c1fd08213",
+  "icon_url": "https://raw.githubusercontent.com/grandfso/holy-taste/a13b26f5ff63f9c9b92b42006323de2c1fd08213/icon.svg",
+  "min_app_version": "1.4.21"
+}
