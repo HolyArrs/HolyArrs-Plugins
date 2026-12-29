@@ -8,5 +8,5 @@
   "tag": "transmission-v1.0.0",
   "commit": "30fa2ae4a64895eec89d5c78f538231c0cf3e6e6",
   "icon_url": "https://raw.githubusercontent.com/HolyArrs/HolyArrs-Plugins/30fa2ae4a64895eec89d5c78f538231c0cf3e6e6/plugins/official/active/transmission/icon.svg",
-  "min_app_version": "1.4.15"
+  "min_app_version": "1.4.23"
 }

@@ -8,8 +8,10 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"testing"
 	"time"
 )
@@ -306,4 +308,30 @@ func TestHookSetsTheSeedGoal(t *testing.T) {
 	if got["1"]["error"] != nil || len(f.goals) != 1 || f.goals[0]["seed_ratio_limit"] != 2.0 || f.goals[0]["seed_idle_limit"] != 60.0 {
 		t.Fatalf("error %s goals %v", got["1"]["error"], f.goals)
 	}
+}
+
+// With every slot busy no job is taken from HolyArrs: one that waits inside the
+// plugin could remove files long after HolyArrs gave up on it.
+func TestHookTakesNoJobItCannotStart(t *testing.T) {
+	free := make(chan struct{})
+	tr := httptest.NewServer(http.HandlerFunc(func(http.ResponseWriter, *http.Request) { <-free }))
+	defer tr.Close()
+	var taken atomic.Int32
+	app := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.Method == http.MethodGet {
+			n := taken.Add(1)
+			_ = json.NewEncoder(w).Encode(job(strconv.Itoa(int(n)), "health", &downloader{ID: 1, URL: tr.URL}, nil))
+		}
+	}))
+	defer app.Close()
+	ctx, cancel := context.WithCancel(context.Background())
+	done := make(chan struct{})
+	go func() { (&Hook{Target: app.URL, App: app.Client()}).Run(ctx); close(done) }()
+	time.Sleep(500 * time.Millisecond)
+	if n := taken.Load(); n != 8 {
+		t.Errorf("%d jobs taken with 8 slots", n)
+	}
+	cancel()
+	close(free)
+	<-done
 }

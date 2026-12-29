@@ -150,7 +150,17 @@ func (h *Hook) Run(ctx context.Context) {
 	defer wg.Wait()
 	wait := time.Second
 	for ctx.Err() == nil {
+		// The slot comes first: a job taken and then kept waiting could run after
+		// HolyArrs has given up on it.
+		select {
+		case slots <- struct{}{}:
+		case <-ctx.Done():
+			return
+		}
 		j, err := h.next(ctx)
+		if err != nil || j == nil {
+			<-slots
+		}
 		if err != nil {
 			if ctx.Err() != nil {
 				return
@@ -167,11 +177,6 @@ func (h *Hook) Run(ctx context.Context) {
 		wait = time.Second
 		if j == nil {
 			continue
-		}
-		select {
-		case slots <- struct{}{}:
-		case <-ctx.Done():
-			return
 		}
 		wg.Add(1)
 		go func(j hookJob) {

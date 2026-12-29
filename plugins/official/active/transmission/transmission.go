@@ -104,7 +104,7 @@ var transmissionNames = map[string]string{
 	"rpc-version": "rpc_version", "hashString": "hash_string", "downloadDir": "download_dir", "download-dir": "download_dir",
 	"totalSize": "total_size", "sizeWhenDone": "size_when_done", "percentDone": "percent_done", "leftUntilDone": "left_until_done",
 	"metadataPercentComplete": "metadata_percent_complete", "rateDownload": "rate_download", "rateUpload": "rate_upload", "peersSendingToUs": "peers_sending_to_us", "peersGettingFromUs": "peers_getting_from_us", "bytesCompleted": "bytes_completed",
-	"isFinished": "is_finished", "errorString": "error_string", "recheckProgress": "recheck_progress",
+	"isFinished": "is_finished", "fileStats": "file_stats", "errorString": "error_string", "recheckProgress": "recheck_progress",
 	"seedRatioLimit": "seed_ratio_limit", "seedRatioMode": "seed_ratio_mode", "seedIdleLimit": "seed_idle_limit", "seedIdleMode": "seed_idle_mode",
 	"torrent-added": "torrent_added", "torrent-duplicate": "torrent_duplicate", "delete-local-data": "delete_local_data",
 }
@@ -150,6 +150,9 @@ type torrent struct {
 		Length int64  `json:"length"`
 		Done   int64  `json:"bytes_completed"`
 	} `json:"files"`
+	Stats []struct {
+		Wanted any `json:"wanted"` // true or false, 1 or 0 from some
+	} `json:"file_stats"`
 }
 
 // NewTransmission is a client for the Transmission at base. category is the
@@ -501,6 +504,10 @@ func (tr *Transmission) call(ctx context.Context, method string, args map[string
 		}
 		b, readErr := io.ReadAll(io.LimitReader(resp.Body, (8<<20)+1))
 		resp.Body.Close()
+		if resp.StatusCode == http.StatusForbidden && resp.Header.Get("X-HolyArrs-Refused") != "" {
+			// The first line is what HolyArrs reads; the second is for the owner.
+			return errors.Join(errUnanswered, errors.New("HolyArrs keeps the plugin from this address: add its host and port on the Plugins page"))
+		}
 		if resp.StatusCode == http.StatusUnauthorized || resp.StatusCode == http.StatusForbidden {
 			return ErrAuth
 		}
@@ -611,7 +618,7 @@ func readEnvelope(b []byte, modern, wantResult bool) (json.RawMessage, error) {
 func (tr *Transmission) torrents(ctx context.Context, id string, files bool) ([]torrent, error) {
 	fields := []string{"hashString", "name", "labels", "downloadDir", "totalSize", "percentDone", "leftUntilDone", "metadataPercentComplete", "recheckProgress", "rateDownload", "rateUpload", "peersSendingToUs", "peersGettingFromUs", "eta", "status", "error", "errorString"}
 	if files {
-		fields = append(fields, "files")
+		fields = append(fields, "files", "fileStats")
 	}
 	a := map[string]any{"fields": fields}
 	if id != "" {
@@ -658,12 +665,16 @@ func (t torrent) job(category string) Job {
 	if t.Recheck > 0 && t.Recheck < 1 {
 		j.Detail += fmt.Sprintf("; checking %.0f%%", t.Recheck*100)
 	}
-	for _, f := range t.Files {
+	for i, f := range t.Files {
 		p := float64(0)
 		if f.Length > 0 {
 			p = max(0, min(1, float64(f.Done)/float64(f.Length)))
 		}
-		j.Files = append(j.Files, File{Name: f.Name, Size: max(0, f.Length), Progress: p})
+		priority := 1
+		if i < len(t.Stats) && (t.Stats[i].Wanted == false || t.Stats[i].Wanted == 0.0) {
+			priority = 0 // switched off
+		}
+		j.Files = append(j.Files, File{Name: f.Name, Size: max(0, f.Length), Progress: p, Priority: priority})
 	}
 	return j
 }

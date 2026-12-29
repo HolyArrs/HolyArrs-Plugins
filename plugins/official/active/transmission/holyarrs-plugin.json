@@ -23,5 +23,5 @@
     "folders": [],
     "actions": ["sources.downloader"]
   },
-  "min_app_version": "1.4.15"
+  "min_app_version": "1.4.23"
 }

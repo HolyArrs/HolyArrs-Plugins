@@ -182,7 +182,7 @@ func (f *fakeTransmission) key(name string) string {
 		return name
 	}
 	return map[string]string{"bytes_completed": "bytesCompleted", "error_string": "errorString", "percent_done": "percentDone",
-		"metadata_percent_complete": "metadataPercentComplete", "left_until_done": "leftUntilDone", "recheck_progress": "recheckProgress"}[name]
+		"metadata_percent_complete": "metadataPercentComplete", "left_until_done": "leftUntilDone", "recheck_progress": "recheckProgress", "file_stats": "fileStats"}[name]
 }
 
 func newFake(t *testing.T, modern bool) (*fakeTransmission, string) {
@@ -751,5 +751,59 @@ func TestTransmissionTakesABase32Magnet(t *testing.T) {
 	r.InfoHash = strings.Repeat("b", 40)
 	if _, err := NewTransmission(base, user, password, "holyarrs", nil).Add(context.Background(), r); err == nil {
 		t.Fatal("a magnet for another torrent was taken")
+	}
+}
+
+// A file the owner switched off in Transmission can lie there at its full size
+// with holes in it. HolyArrs leaves it out only when its priority says so.
+func TestTransmissionTellsSwitchedOffFiles(t *testing.T) {
+	for _, modern := range []bool{false, true} {
+		f, base := newFake(t, modern)
+		e := NewTransmission(base, user, password, "holyarrs", nil)
+		id, err := e.Add(context.Background(), owned())
+		if err != nil {
+			t.Fatal(err)
+		}
+		for _, tc := range []struct {
+			name  string
+			stats []any
+			want  []int
+		}{
+			{"bool", []any{map[string]any{"wanted": true}, map[string]any{"wanted": false}}, []int{1, 0}},
+			{"number", []any{map[string]any{"wanted": 1}, map[string]any{"wanted": 0}}, []int{1, 0}},
+			{"left out", nil, []int{1, 1}},
+		} {
+			f.mu.Lock()
+			f.items[id]["files"] = []any{map[string]any{"name": "a.mkv", "length": 100}, map[string]any{"name": "b.mkv", "length": 100}}
+			f.items[id][f.key("file_stats")] = tc.stats
+			f.mu.Unlock()
+			j, err := e.Get(context.Background(), id)
+			if err != nil || len(j.Files) != 2 || j.Files[0].Priority != tc.want[0] || j.Files[1].Priority != tc.want[1] {
+				t.Fatalf("modern %v, %s: %+v %v", modern, tc.name, j.Files, err)
+			}
+		}
+		f.mu.Lock()
+		if !slices.Contains(f.requestedFields, f.key("file_stats")) {
+			t.Errorf("torrent_get fields = %v", f.requestedFields)
+		}
+		f.mu.Unlock()
+	}
+}
+
+// HolyArrs's own proxy says no to a host the owner has not added. That is not
+// a password Transmission turned down, and its own 403 still is.
+func TestTransmissionTellsHolyArrsRefusal(t *testing.T) {
+	for header, want := range map[string]error{"not on its list": errUnanswered, "": ErrAuth} {
+		srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+			if header != "" {
+				w.Header().Set("X-HolyArrs-Refused", header)
+			}
+			w.WriteHeader(http.StatusForbidden)
+		}))
+		_, err := NewTransmission(srv.URL, user, password, "holyarrs", nil).Health(context.Background())
+		srv.Close()
+		if !errors.Is(err, want) || (header != "") != strings.Contains(err.Error(), "Plugins page") {
+			t.Errorf("%q: %v", header, err)
+		}
 	}
 }
