@@ -7,7 +7,7 @@
   "long_description": "Talks to Transmission 4 or newer for the Transmission Downloaders you point at it, in place of the code built into HolyArrs. Your Downloaders keep their address, sign-in, categories and downloads; HolyArrs hands the plugin each one's address and password with every job, and the plugin uses them only to reach that Transmission. Add your Transmission's host and port on the Plugins page so the plugin can reach it. For now this needs the downloader_plugins switch, which is off by default.",
   "how_it_works": [
     "Install the plugin and add your Transmission's host and port under its hosts, such as transmission:9091.",
-    "Set the Downloader's plugin to transmission. Clear it to go back to the built-in code.",
+    "Set the Downloader's plugin to transmission through HolyArrs's API; there is no button yet. Clear it to go back to the built-in code.",
     "Test the Downloader. Grabs, the queue and removal then go through the plugin."
   ],
   "whats_new": "First release.",

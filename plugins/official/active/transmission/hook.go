@@ -134,6 +134,12 @@ func (h *Hook) Handle(ctx context.Context, op string, raw json.RawMessage) (any,
 		return nil, tr.Remove(ctx, p.ID, p.DeleteFiles)
 	case "seed_goal":
 		return nil, tr.SetSeedGoal(ctx, p.ID, p.Ratio, p.Minutes)
+	case "files":
+		return tr.Files(ctx, p.ID)
+	case "peers":
+		return tr.Peers(ctx, p.ID)
+	case "trackers":
+		return tr.Trackers(ctx, p.ID)
 	case "pause":
 		return nil, tr.Pause(ctx, p.ID)
 	case "resume":

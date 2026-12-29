@@ -104,7 +104,10 @@ var transmissionNames = map[string]string{
 	"rpc-version": "rpc_version", "hashString": "hash_string", "downloadDir": "download_dir", "download-dir": "download_dir",
 	"totalSize": "total_size", "sizeWhenDone": "size_when_done", "percentDone": "percent_done", "leftUntilDone": "left_until_done",
 	"metadataPercentComplete": "metadata_percent_complete", "rateDownload": "rate_download", "rateUpload": "rate_upload", "peersSendingToUs": "peers_sending_to_us", "peersGettingFromUs": "peers_getting_from_us", "bytesCompleted": "bytes_completed",
-	"isFinished": "is_finished", "fileStats": "file_stats", "errorString": "error_string", "recheckProgress": "recheck_progress",
+	"isFinished": "is_finished",
+	"clientName": "client_name", "rateToClient": "rate_to_client", "rateToPeer": "rate_to_peer", "trackerStats": "tracker_stats",
+	"announceState": "announce_state", "hasAnnounced": "has_announced", "lastAnnounceSucceeded": "last_announce_succeeded", "lastAnnounceTimedOut": "last_announce_timed_out",
+	"lastAnnounceResult": "last_announce_result", "nextAnnounceTime": "next_announce_time", "seederCount": "seeder_count", "leecherCount": "leecher_count", "fileStats": "file_stats", "errorString": "error_string", "recheckProgress": "recheck_progress",
 	"seedRatioLimit": "seed_ratio_limit", "seedRatioMode": "seed_ratio_mode", "seedIdleLimit": "seed_idle_limit", "seedIdleMode": "seed_idle_mode",
 	"torrent-added": "torrent_added", "torrent-duplicate": "torrent_duplicate", "delete-local-data": "delete_local_data",
 }
