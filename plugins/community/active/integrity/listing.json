@@ -1,0 +1,11 @@
+{
+  "id": "integrity",
+  "name": "Integrity Check",
+  "description": "Finds damaged video files, can check downloads before import and helps you find a new copy.",
+  "authors": ["lightningdocfd"],
+  "repo": "https://github.com/lightningdocfd/holyarrs-integrity",
+  "tag": "0.4.3",
+  "commit": "2a57979170d6af152f6d9e3be893aa959b7019b0",
+  "icon_url": "https://raw.githubusercontent.com/lightningdocfd/holyarrs-integrity/2a57979170d6af152f6d9e3be893aa959b7019b0/icon.svg",
+  "min_app_version": "1.4.16"
+}
