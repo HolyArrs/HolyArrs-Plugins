@@ -81,8 +81,8 @@
   },
   "authors": ["mandopatriot"],
   "repo": "https://github.com/mandopatriot/HolySubtitles",
-  "tag": "2.2.1",
-  "commit": "18936a28150d70e3fbedf2c88ed43f228c10c6a8",
-  "icon_url": "https://raw.githubusercontent.com/mandopatriot/HolySubtitles/18936a28150d70e3fbedf2c88ed43f228c10c6a8/icon.svg",
+  "tag": "2.3.0",
+  "commit": "2b9b07d11a65d3d24ec7de54a5928f079501c808",
+  "icon_url": "https://raw.githubusercontent.com/mandopatriot/HolySubtitles/2b9b07d11a65d3d24ec7de54a5928f079501c808/icon.svg",
   "min_app_version": "1.3.23"
 }
