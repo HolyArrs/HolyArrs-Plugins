@@ -160,7 +160,7 @@ All text is plain text. `<` and `>` aren't allowed.
 
 The rules for each list are in the [plugin reference](plugin-api.md#the-access-lists).
 
-**resources** (optional, HolyArrs 1.3.0+): ask for more than the defaults of 512 MiB memory, 1 CPU, 256 processes and 1024 open files. For example `"resources": {"memory_mib": 2048, "cpus": 2}`. The keys are `memory_mib`, `cpus`, `processes` and `open_files`, all whole numbers. The owner sees anything above the defaults at install and approves it, and can change it later. HolyArrs won't give more than the server has. Set `min_app_version` to `1.3.0` or newer when you use it.
+**resources** (optional, HolyArrs 1.4.25+): ask for more than the defaults of 512 MiB memory, 1 CPU, 256 processes and 1024 open files. For example `"resources": {"memory_mib": 2048, "cpus": 2}`. The keys are `memory_mib`, `cpus`, `processes` and `open_files`, all whole numbers. The owner sees anything above the defaults at install and approves it, and can change it later. HolyArrs won't give more than the server has. Set `min_app_version` to `1.4.25` or newer when you use it.
 
 **settings**: up to 100. The rules for each field are in the [plugin reference](plugin-api.md#settings).
 

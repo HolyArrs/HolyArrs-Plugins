@@ -53,7 +53,7 @@ A plugin **can't**:
 - `access.folders`: extra folders, up to 100. Each is a name, or `{"name": "music", "mode": "read" | "read_write", "why": "...", "required": true}`. The owner picks the real folder and approves it; it arrives as `HOLYARRS_PLUGIN_FOLDER_<NAME>`. A plain name means read-only.
 - An update that asks for more hosts or folders waits until the owner approves it.
 - `access.actions`: the HolyArrs permissions it needs (HolyArrs 1.3.0+; set `min_app_version` to `1.3.0`). The full list is in [.github/scopes.json](https://github.com/HolyArrs/HolyArrs-Plugins/blob/main/.github/scopes.json). Names are `<area>[.<part>].<read|change|control|delete>`, and a parent covers its children: `library.read` includes `library.music.read`. Ask for the fewest you need. The owner sees them at install, grouped as Library, Discover, Requests, Downloads, Media files, Alerts, Media servers and Network and pages. Deleting, changing media files, `network.forward`, `sources.downloader`, `sources.botcheck` and `sources.subtitles` show a red warning. An update that asks for more waits for the owner.
-- `resources` (optional, 1.3.0+): `memory_mib`, `cpus`, `processes`, `open_files` above the defaults, approved by the owner.
+- `resources` (optional, 1.4.25+): `memory_mib`, `cpus`, `processes`, `open_files` above the defaults, approved by the owner.
 
 The plugin must stop cleanly on SIGTERM and should write its state to files in its data folder.
 

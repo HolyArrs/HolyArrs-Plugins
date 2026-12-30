@@ -227,9 +227,9 @@ def check_source(src, entry, bad):
             bad.append(f"{where}: unsafe folder {fo!r} (a name of up to 40, no /, .., \\ or :)")
     res = m.get("resources")
     if res is not None:
-        # Optional, HolyArrs 1.3.0+: more than the defaults (512 MiB, 1 CPU, 256 processes,
+        # Optional, HolyArrs 1.4.25+: more than the defaults (512 MiB, 1 CPU, 256 processes,
         # 1024 open files). The owner approves anything above them at install; the
-        # app refuses more than the server has.
+        # app lowers them to what the server has.
         if not isinstance(res, dict) or not res:
             bad.append(f"{where}: resources must be an object, for example {{\"memory_mib\": 1024}}")
             res = {}
@@ -239,8 +239,8 @@ def check_source(src, entry, bad):
         for k, (lo, hi) in RESOURCES.items():
             if k in res and (not isinstance(res[k], int) or isinstance(res[k], bool) or not lo <= res[k] <= hi):
                 bad.append(f"{where}: resources.{k} must be a whole number from {lo} to {hi}")
-        if res and (not isinstance(mv, str) or not VER_RE.fullmatch(mv) or ver(mv) < (1, 3, 0)):
-            bad.append(f"{where}: resources needs min_app_version 1.3.0 or newer")
+        if res and (not isinstance(mv, str) or not VER_RE.fullmatch(mv) or ver(mv) < (1, 4, 25)):
+            bad.append(f"{where}: resources needs min_app_version 1.4.25 or newer")
     acts = items("access.actions", acc.get("actions"), LIMITS["actions"])
     for act in acts:
         if not isinstance(act, str) or act not in SCOPES:
