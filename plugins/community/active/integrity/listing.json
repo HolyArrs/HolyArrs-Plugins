@@ -4,8 +4,8 @@
   "description": "Finds damaged video files, can check downloads before import and helps you find a new copy.",
   "authors": ["lightningdocfd"],
   "repo": "https://github.com/lightningdocfd/holyarrs-integrity",
-  "tag": "0.4.4",
-  "commit": "6140bd1d524f97e802c601ae01d752dbc2b16104",
-  "icon_url": "https://raw.githubusercontent.com/lightningdocfd/holyarrs-integrity/6140bd1d524f97e802c601ae01d752dbc2b16104/icon.svg",
+  "tag": "0.4.5",
+  "commit": "42025ddfe2f5dbee7a340ba7a28cc4543e897068",
+  "icon_url": "https://raw.githubusercontent.com/lightningdocfd/holyarrs-integrity/42025ddfe2f5dbee7a340ba7a28cc4543e897068/icon.svg",
   "min_app_version": "1.4.16"
 }
