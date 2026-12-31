@@ -55,15 +55,15 @@ for change, want in [
     ({"settings": [{"key": "1abc", "label": "L", "type": "text"}]}, "starts with a letter"),
     ({"settings": [{"key": "pw", "label": "L", "type": "secret", "default": "x"}]}, "can't have a default"),
     ({"min_app_version": "1.1.0"}, "1.2.1 or newer"),
-    ({"resources": {"memory_mib": 2048}}, "resources needs min_app_version 1.3.0"),
-    ({"resources": {"gpu": 1}, "min_app_version": "1.3.0"}, "unknown keys"),
-    ({"resources": {"cpus": 0}, "min_app_version": "1.3.0"}, "resources.cpus must be a whole number"),
-    ({"resources": {"memory_mib": "2G"}, "min_app_version": "1.3.0"}, "resources.memory_mib must be a whole number"),
-    ({"resources": {}, "min_app_version": "1.3.0"}, "resources must be an object"),
+    ({"resources": {"memory_mib": 2048}, "min_app_version": "1.4.24"}, "resources needs min_app_version 1.4.25"),
+    ({"resources": {"gpu": 1}, "min_app_version": "1.4.25"}, "unknown keys"),
+    ({"resources": {"cpus": 0}, "min_app_version": "1.4.25"}, "resources.cpus must be a whole number"),
+    ({"resources": {"memory_mib": "2G"}, "min_app_version": "1.4.25"}, "resources.memory_mib must be a whole number"),
+    ({"resources": {}, "min_app_version": "1.4.25"}, "resources must be an object"),
 ]:
     code, out = run({**GOOD, **change})
     assert code == 1 and want in out, (change, out)
-code, out = run({**GOOD, "min_app_version": "1.3.0", "resources": {"memory_mib": 2048, "cpus": 2, "processes": 512, "open_files": 4096}})
+code, out = run({**GOOD, "min_app_version": "1.4.25", "resources": {"memory_mib": 2048, "cpus": 2, "processes": 512, "open_files": 4096}})
 assert code == 0, out
 code, out = run({**GOOD, "min_app_version": "1.3.0", "access": {"hosts": [], "folders": [], "actions": ["library.read", "library.music.read", "network.forward"]}})
 assert code == 0, out
