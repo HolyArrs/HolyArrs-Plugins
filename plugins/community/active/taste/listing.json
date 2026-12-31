@@ -4,8 +4,8 @@
   "description": "Learns what you love, and finds you more of it.",
   "authors": ["grandfso"],
   "repo": "https://github.com/grandfso/holy-taste",
-  "tag": "1.0.1",
-  "commit": "aa11dd27a719b1bf567b3206eac1d9bccd404456",
-  "icon_url": "https://raw.githubusercontent.com/grandfso/holy-taste/aa11dd27a719b1bf567b3206eac1d9bccd404456/icon.svg",
+  "tag": "1.0.2",
+  "commit": "18ec4b20e55f90ab5aa95bdf4d3217f4b4d3f864",
+  "icon_url": "https://raw.githubusercontent.com/grandfso/holy-taste/18ec4b20e55f90ab5aa95bdf4d3217f4b4d3f864/icon.svg",
   "min_app_version": "1.4.26"
 }
