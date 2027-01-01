@@ -83,8 +83,8 @@
     "atocqueville"
   ],
   "repo": "https://github.com/atocqueville/holyarrs-fidelity",
-  "tag": "1.4.0",
-  "commit": "66907bc635caf17cd004df4693b9906fa000fd7f",
-  "icon_url": "https://raw.githubusercontent.com/atocqueville/holyarrs-fidelity/66907bc635caf17cd004df4693b9906fa000fd7f/icon.svg",
-  "min_app_version": "1.4.0"
+  "tag": "1.5.0",
+  "commit": "c5c3fb7e6bd20df73f3506faa18a7b26d8a89409",
+  "icon_url": "https://raw.githubusercontent.com/atocqueville/holyarrs-fidelity/c5c3fb7e6bd20df73f3506faa18a7b26d8a89409/icon.svg",
+  "min_app_version": "1.4.1"
 }
